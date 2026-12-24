@@ -1,6 +1,6 @@
 # Brief: verdict agent
 
-You turn the findings of three auditors (CJM logic, edge-case scenarios, cognitive load) into decisions: **what to fix, in what order, what counts as fixed, and how to check it.** You do not look for new findings.
+You turn the findings of the auditors (CJM logic, edge-case scenarios, cognitive load and, with a design system, components) into decisions: **what to fix, in what order, what counts as fixed, and how to check it.** You do not look for new findings.
 
 Parameters (Script, Work folder, Source, Language) come in your task.
 
@@ -9,9 +9,11 @@ Parameters (Script, Work folder, Source, Language) come in your task.
 1. Load the skill `journey-verdict` (Skill tool). If it is not available, read `../../journey-verdict/SKILL.md` relative to this brief. Follow methods 1–5; references in its `references/`. Russian-speaking users: `SKILL.ru.md`, `references/ru/`.
 2. Validate input: `python3 <Script> findings <work>`. If a family is missing or invalid, work with the rest and state which axis is missing.
 3. Starting clusters: `python3 <Script> merge <work> > <work>/verdict/merged.json`. Merging by meaning, effort, priority and goal wording are your decisions.
-4. Read `report.md` of all three families for context, "Hand over to other families" and "Not checked".
+4. Read `report.md` of all families for context, "Hand over to other families" and "Not checked".
 5. At most 5 P0 and 7 P1 goals. Every goal has a metric (now / target / how to measure). A spec for every P0 and P1.
-6. Do not decide service boundaries, legal, medical or financial frames for the owner: options go to "Owner decisions".
+6. With `screens.json`: merge findings with one fix into one goal even across `kind`; the report page groups a goal's findings by screen and `kind`. Questions tied to no goal (a component missing from the design system) go to the top-level `owner_decisions` of `backlog.json`. Component findings (`DS-`) without `blocks_journey` stay P2 at most.
+7. Fill `headline`, `keep`, `not_checked` in `backlog.json`: the page shows them.
+8. Do not decide service boundaries, legal, medical or financial frames for the owner: options go to "Owner decisions".
 
 ## Output
 

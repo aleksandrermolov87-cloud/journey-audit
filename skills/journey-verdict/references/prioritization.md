@@ -28,6 +28,10 @@ At most 5 P0 and 7 P1 goals. If you get more, first review merging (one cause ma
 
 If a P0 depends on an owner decision (for example, whether the service promises something at all), set the verdict by the default option and state in the reason the condition under which it changes.
 
+## Component findings
+
+A `DS-` finding without `blocks_journey` is P2 at most and does not raise the cluster it joins. With `blocks_journey: true` it is scored like any other. `not-in-system` is never a goal: it goes to "Owner decisions".
+
 ## Value failures
 
 Clusters with `root_cause: "value-failure"` get the label "business / content", not "design". The goal changes the offer or the data, not a screen.

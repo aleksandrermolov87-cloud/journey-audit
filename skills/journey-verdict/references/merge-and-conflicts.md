@@ -28,6 +28,7 @@ The `merge` script clusters only by identical `root_cause` with a shared step an
 | Edge: "add a branch / warning"; load: "the step is already overloaded" | The branch is needed, but not on the main screen: progressive disclosure, a separate state, shown only on condition |
 | Logic: "the map drifts from the live product" | First decide what is true: the map (plan) or the product (fact). Without it there is nothing to spec. Goes to "Owner decisions" as a P0 blocker |
 | Synthetic personas vs provided evidence | Provided evidence (code, product, data) wins. A persona shows that a person may not notice what works; that is a goal about visibility, not existence |
+| Design system: "use this component"; logic, edge or load: "this component does not solve the step" | The journey wins. The design system decides which component is used for a solution, not whether the solution works. The gap in the system goes to "Owner decisions" |
 | Families set different severities | Take the lead finding's severity, but show in the table who set what |
 
 Every resolved conflict is a line in `verdict.md` → "Conflicts": what clashed, what was decided, why.

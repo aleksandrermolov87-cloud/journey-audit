@@ -1,0 +1,807 @@
+{
+ "total_findings": 42,
+ "clusters": [
+  {
+   "cluster": "K-01",
+   "priority_hint": "P0",
+   "score": 36.0,
+   "severity": "critical",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 3,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s10",
+    "s6",
+    "s7"
+   ],
+   "vision": [
+    "V2"
+   ],
+   "useful_friction": false,
+   "root_cause": [
+    "goal-contradiction"
+   ],
+   "findings": [
+    {
+     "id": "CJM-01",
+     "check": "V2",
+     "title": "Платить сегодня нечем: виртуальной карты нет ни в карте пути, ни на экранах"
+    }
+   ]
+  },
+  {
+   "cluster": "K-04",
+   "priority_hint": "P0",
+   "score": 36.0,
+   "severity": "critical",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 3,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s10",
+    "s6"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "screen-vs-journey"
+   ],
+   "findings": [
+    {
+     "id": "CJM-04",
+     "check": "L16",
+     "title": "После «Деньги в безопасности» с главной исчезают карта и 48 200 ₽"
+    }
+   ]
+  },
+  {
+   "cluster": "K-14",
+   "priority_hint": "P0",
+   "score": 36.0,
+   "severity": "critical",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 3,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s10",
+    "s9"
+   ],
+   "vision": [
+    "V2"
+   ],
+   "useful_friction": false,
+   "root_cause": [
+    "value-failure"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-01",
+     "check": "E12",
+     "title": "Способа платить сегодня нет: виртуальной карты нет ни на одном из 7 экранов"
+    }
+   ]
+  },
+  {
+   "cluster": "K-07",
+   "priority_hint": "P1",
+   "score": 21.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 2,
+   "impact": 3,
+   "families": [
+    "cjm",
+    "ds",
+    "edge",
+    "load"
+   ],
+   "steps": [
+    "s4",
+    "s5"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "unknown-wait"
+   ],
+   "findings": [
+    {
+     "id": "CJM-07",
+     "check": "L14",
+     "title": "Ожидание ответа процессинга есть в карте, экрана и длительности нет"
+    },
+    {
+     "id": "EDGE-04",
+     "check": "E02",
+     "title": "Ожидание блокировки и обрыв связи в поезде не нарисованы"
+    },
+    {
+     "id": "LOAD-07",
+     "check": "C-s5",
+     "title": "Ожидание ответа процессинга не нарисовано, длительность неизвестна"
+    },
+    {
+     "id": "DS-05",
+     "check": "D3",
+     "title": "Для ожидания процессинга не нарисовано состояние Loading"
+    }
+   ]
+  },
+  {
+   "cluster": "K-05",
+   "priority_hint": "P1",
+   "score": 18.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "cjm",
+    "edge",
+    "load"
+   ],
+   "steps": [
+    "s10",
+    "s6",
+    "s9"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "no-return-path"
+   ],
+   "findings": [
+    {
+     "id": "CJM-05",
+     "check": "L06",
+     "title": "После «Заказать» нет ответа, что заказ принят"
+    },
+    {
+     "id": "EDGE-06",
+     "check": "E02",
+     "title": "Ушёл «На главную» без заказа: возврат к перевыпуску не нарисован"
+    },
+    {
+     "id": "EDGE-07",
+     "check": "E02",
+     "title": "После кнопки «Заказать» нет подтверждения и статуса заказа"
+    },
+    {
+     "id": "EDGE-12",
+     "check": "E08",
+     "title": "Получение карты через 5–7 дней не описано"
+    },
+    {
+     "id": "LOAD-01",
+     "check": "C-s10",
+     "title": "После заказа на главной нет ни новой карты, ни срока, ни способа платить"
+    }
+   ]
+  },
+  {
+   "cluster": "K-02",
+   "priority_hint": "P1",
+   "score": 15.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "cjm",
+    "load"
+   ],
+   "steps": [
+    "s8",
+    "s9"
+   ],
+   "vision": [
+    "V3"
+   ],
+   "useful_friction": false,
+   "root_cause": [
+    "screen-vs-journey"
+   ],
+   "findings": [
+    {
+     "id": "CJM-02",
+     "check": "V3",
+     "title": "На экране подтверждения нет даты доставки"
+    },
+    {
+     "id": "CJM-11",
+     "check": "L16",
+     "title": "«Проверьте заказ» показывает не всё, что введено в форме"
+    },
+    {
+     "id": "LOAD-03",
+     "check": "C-s9",
+     "title": "На подтверждении нет срока доставки, квартиры и имени на карте"
+    }
+   ]
+  },
+  {
+   "cluster": "K-03",
+   "priority_hint": "P1",
+   "score": 12.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "vision": [
+    "V1"
+   ],
+   "useful_friction": false,
+   "root_cause": [
+    "screen-vs-journey"
+   ],
+   "findings": [
+    {
+     "id": "CJM-03",
+     "check": "V1",
+     "title": "Блокировка занимает 3 касания, видение обещает одно с главной"
+    }
+   ]
+  },
+  {
+   "cluster": "K-08",
+   "priority_hint": "P1",
+   "score": 12.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s4"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "boundary-without-alternative"
+   ],
+   "findings": [
+    {
+     "id": "CJM-08",
+     "check": "L05",
+     "title": "Ветка «Временно» заканчивается запретом без выхода"
+    }
+   ]
+  },
+  {
+   "cluster": "K-15",
+   "priority_hint": "P1",
+   "score": 12.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 2,
+   "impact": 3,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s4"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "dead-end-failure"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-02",
+     "check": "E05",
+     "title": "После «Временно» новую карту заказать нельзя, дальнейший путь не нарисован"
+    }
+   ]
+  },
+  {
+   "cluster": "K-17",
+   "priority_hint": "P1",
+   "score": 12.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s10"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "hidden-without-explanation"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-08",
+     "check": "E12",
+     "title": "На главной после заказа нет карты и остатка 48 200 ₽"
+    }
+   ]
+  },
+  {
+   "cluster": "K-23",
+   "priority_hint": "P1",
+   "score": 12.0,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 2,
+   "families": [
+    "ds"
+   ],
+   "steps": [
+    "s4"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "component-mismatch"
+   ],
+   "findings": [
+    {
+     "id": "DS-01",
+     "check": "D1",
+     "title": "Варианты в шторке — кнопки без пояснений, а не ListRow"
+    },
+    {
+     "id": "DS-02",
+     "check": "D2",
+     "title": "«Навсегда» выглядит так же, как «Временно»: Primary вместо Danger"
+    }
+   ]
+  },
+  {
+   "cluster": "K-06",
+   "priority_hint": "P1",
+   "score": 7.5,
+   "severity": "high",
+   "confidence": "high",
+   "frequency": 1,
+   "impact": 3,
+   "families": [
+    "cjm",
+    "edge"
+   ],
+   "steps": [
+    "s5"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "external-system-failure"
+   ],
+   "findings": [
+    {
+     "id": "CJM-06",
+     "check": "L13",
+     "title": "Отказ процессинга при блокировке не описан и не нарисован"
+    },
+    {
+     "id": "EDGE-03",
+     "check": "E07",
+     "title": "Отказ процессинга не нарисован: что увидит человек, неизвестно"
+    }
+   ]
+  },
+  {
+   "cluster": "K-16",
+   "priority_hint": "P1",
+   "score": 4.2,
+   "severity": "high",
+   "confidence": "med",
+   "frequency": 1,
+   "impact": 3,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s6"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "no-emergency-path"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-05",
+     "check": "E11",
+     "title": "Нет пути для чужих списаний, сделанных до блокировки"
+    }
+   ]
+  },
+  {
+   "cluster": "K-10",
+   "priority_hint": "P2",
+   "score": 4.5,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "cjm",
+    "ds",
+    "load"
+   ],
+   "steps": [
+    "s6"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "internal-language"
+   ],
+   "findings": [
+    {
+     "id": "CJM-10",
+     "check": "L19",
+     "title": "Статус карты показан кодом BLOCKED_PERM"
+    },
+    {
+     "id": "LOAD-06",
+     "check": "C-s6",
+     "title": "Статус карты показан кодом BLOCKED_PERM"
+    },
+    {
+     "id": "DS-04",
+     "check": "D2",
+     "title": "Статус блокировки — серая метка с кодом BLOCKED_PERM"
+    }
+   ]
+  },
+  {
+   "cluster": "K-18",
+   "priority_hint": "P2",
+   "score": 4.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 2,
+   "impact": 2,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s8",
+    "s9"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "data-error-without-fix"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-09",
+     "check": "E04",
+     "title": "В проверке заказа нет города, квартиры и имени, исправить адрес нечем"
+    },
+    {
+     "id": "EDGE-10",
+     "check": "E04",
+     "title": "Ошибки формы доставки не нарисованы"
+    }
+   ]
+  },
+  {
+   "cluster": "K-09",
+   "priority_hint": "P2",
+   "score": 3.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 1,
+   "impact": 2,
+   "families": [
+    "cjm",
+    "edge",
+    "load"
+   ],
+   "steps": [
+    "s3",
+    "s4"
+   ],
+   "vision": [],
+   "useful_friction": true,
+   "root_cause": [
+    "hidden-without-explanation"
+   ],
+   "findings": [
+    {
+     "id": "CJM-09",
+     "check": "L16",
+     "title": "Шторка не говорит, что «Временно» закрывает заказ новой карты"
+    },
+    {
+     "id": "EDGE-13",
+     "check": "E14",
+     "title": "Карта нашлась после «Навсегда»: последствия и отмена не описаны"
+    },
+    {
+     "id": "LOAD-02",
+     "check": "C-s4",
+     "title": "«Временно» и «Навсегда» не объяснены и выглядят одинаково"
+    }
+   ]
+  },
+  {
+   "cluster": "K-11",
+   "priority_hint": "P2",
+   "score": 3.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s6",
+    "s7",
+    "s9"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "hidden-without-explanation"
+   ],
+   "findings": [
+    {
+     "id": "CJM-12",
+     "check": "L18",
+     "title": "Плата 300 ₽ появляется только после ввода адреса"
+    }
+   ]
+  },
+  {
+   "cluster": "K-13",
+   "priority_hint": "P2",
+   "score": 3.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s4",
+    "s5",
+    "s6",
+    "s9"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "no-evidence"
+   ],
+   "findings": [
+    {
+     "id": "CJM-14",
+     "check": "L10",
+     "title": "Два момента истины не подкреплены данными"
+    },
+    {
+     "id": "CJM-15",
+     "check": "NORM",
+     "title": "Часть домыслов journey.json не отмечена как домыслы"
+    }
+   ]
+  },
+  {
+   "cluster": "K-22",
+   "priority_hint": "P2",
+   "score": 3.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "load"
+   ],
+   "steps": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "vision": [
+    "V1"
+   ],
+   "useful_friction": false,
+   "root_cause": [
+    "goal-contradiction"
+   ],
+   "findings": [
+    {
+     "id": "LOAD-05",
+     "check": "C-s3",
+     "title": "Блокировка — восьмая из девяти одинаковых строк, от главной три касания"
+    }
+   ]
+  },
+  {
+   "cluster": "K-24",
+   "priority_hint": "P2",
+   "score": 3.0,
+   "severity": "medium",
+   "confidence": "high",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "ds"
+   ],
+   "steps": [
+    "s8"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "component-mismatch"
+   ],
+   "findings": [
+    {
+     "id": "DS-03",
+     "check": "D2",
+     "title": "У трёх полей формы нет подписи: её заменяет подсказка внутри"
+    }
+   ]
+  },
+  {
+   "cluster": "K-20",
+   "priority_hint": "deferred",
+   "score": 2.1,
+   "severity": "medium",
+   "confidence": "med",
+   "frequency": 1,
+   "impact": 3,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s1"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "no-emergency-path"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-14",
+     "check": "E01",
+     "title": "Нет пути, если вместе с кошельком пропал телефон"
+    }
+   ]
+  },
+  {
+   "cluster": "K-21",
+   "priority_hint": "deferred",
+   "score": 2.1,
+   "severity": "medium",
+   "confidence": "med",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "load"
+   ],
+   "steps": [
+    "s8"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "mobile-context"
+   ],
+   "findings": [
+    {
+     "id": "LOAD-04",
+     "check": "C-s8",
+     "title": "Три поля ввода занимают 64 % времени пути; подписи исчезают при вводе"
+    }
+   ]
+  },
+  {
+   "cluster": "K-19",
+   "priority_hint": "deferred",
+   "score": 1.4,
+   "severity": "medium",
+   "confidence": "med",
+   "frequency": 1,
+   "impact": 2,
+   "families": [
+    "edge"
+   ],
+   "steps": [
+    "s9"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "external-system-failure"
+   ],
+   "findings": [
+    {
+     "id": "EDGE-11",
+     "check": "E07",
+     "title": "Неясно, откуда спишут 300 ₽ и что будет при отказе оплаты"
+    }
+   ]
+  },
+  {
+   "cluster": "K-12",
+   "priority_hint": "deferred",
+   "score": 1.0,
+   "severity": "low",
+   "confidence": "med",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "cjm"
+   ],
+   "steps": [
+    "s7"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "internal-language"
+   ],
+   "findings": [
+    {
+     "id": "CJM-13",
+     "check": "L19",
+     "title": "Кнопка «Заказать новую карту» ведёт на экран «Перевыпуск»"
+    }
+   ]
+  },
+  {
+   "cluster": "K-25",
+   "priority_hint": "deferred",
+   "score": 1.0,
+   "severity": "low",
+   "confidence": "med",
+   "frequency": 3,
+   "impact": 1,
+   "families": [
+    "ds"
+   ],
+   "steps": [
+    "s1",
+    "s6"
+   ],
+   "vision": [],
+   "useful_friction": false,
+   "root_cause": [
+    "component-not-in-system"
+   ],
+   "findings": [
+    {
+     "id": "DS-06",
+     "check": "D5",
+     "title": "Плитки карты нет в переданном фрагменте системы"
+    }
+   ]
+  }
+ ],
+ "note": "Effort assumed M=2; priority is a hint, the verdict agent decides."
+}

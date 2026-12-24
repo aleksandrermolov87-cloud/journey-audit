@@ -1,0 +1,112 @@
+{
+ "source": "figma",
+ "file": {
+  "name": "Карты (вымышленный файл)",
+  "url": "https://www.figma.com/design/EXAMPLE/Cards"
+ },
+ "design_system": {
+  "name": "Bank UI",
+  "source": "../source/design-system.md"
+ },
+ "sections": [
+  {
+   "id": "block",
+   "title": "Блокировка",
+   "node_id": "10:1"
+  },
+  {
+   "id": "new-card",
+   "title": "Новая карта",
+   "node_id": "20:1"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "section": "block",
+   "title": "Главная",
+   "node_id": "10:10",
+   "image": "screens/home.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s1"
+   ]
+  },
+  {
+   "id": "card",
+   "section": "block",
+   "title": "Карта",
+   "node_id": "10:20",
+   "image": "screens/card.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s2"
+   ]
+  },
+  {
+   "id": "dialog",
+   "section": "block",
+   "title": "Выбор блокировки",
+   "node_id": "10:30",
+   "image": "screens/dialog.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "id": "blocked",
+   "section": "block",
+   "title": "Карта заблокирована",
+   "node_id": "10:40",
+   "image": "screens/blocked.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "id": "address",
+   "section": "new-card",
+   "title": "Адрес доставки",
+   "node_id": "20:10",
+   "image": "screens/address.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s7",
+    "s8"
+   ]
+  },
+  {
+   "id": "confirm",
+   "section": "new-card",
+   "title": "Подтверждение заказа",
+   "node_id": "20:20",
+   "image": "screens/confirm.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s9"
+   ]
+  },
+  {
+   "id": "after",
+   "section": "new-card",
+   "title": "Главная после заказа",
+   "node_id": "20:30",
+   "image": "screens/after.png",
+   "width": 390,
+   "height": 844,
+   "steps": [
+    "s10"
+   ]
+  }
+ ]
+}

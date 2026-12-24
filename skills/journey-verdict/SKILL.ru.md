@@ -6,7 +6,7 @@
 
 ## Вход
 
-`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json` (и их `report.md` для контекста), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json`, если есть.
+`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json`, `<work>/ds/findings.json`, если есть (и их `report.md` для контекста), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json` и `<work>/screens.json`, если есть.
 
 Проверь вход: `python3 <Script> findings <work> --lang ru`. Если семейства нет или его файл не проходит контракт, работай с остальными и напиши в вердикте, какой оси не хватает.
 

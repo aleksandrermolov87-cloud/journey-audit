@@ -4,8 +4,8 @@
 
 [![test](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml/badge.svg)](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![skills](https://img.shields.io/badge/agent%20skills-5-5b4bd6)
-![agents](https://img.shields.io/badge/subagents-4-1f9d55)
+![skills](https://img.shields.io/badge/agent%20skills-6-5b4bd6)
+![agents](https://img.shields.io/badge/subagents-5-1f9d55)
 ![languages](https://img.shields.io/badge/lang-EN%20%7C%20RU-orange)
 
 > Русская версия: [README.ru.md](README.ru.md)
@@ -19,6 +19,7 @@ AI drafts journeys that look finished: every step succeeds, the user understands
 - [What you get](#what-you-get)
 - [Install](#install)
 - [Use](#use)
+- [Screens and Figma](#screens-and-figma)
 - [Skills and agents](#skills-and-agents)
 - [Example](#example)
 - [How it stays honest](#how-it-stays-honest)
@@ -32,6 +33,7 @@ AI drafts journeys that look finished: every step succeeds, the user understands
 | **CJM logic** | Steps that contradict the brief, failures without a way out, emotions without causes, a map that drifts from the live product, owner-vision coverage | 20 structural checks, emotion curve, service-blueprint layers, mature-map review |
 | **Edge cases** | Interruption and return, wrong data, other roles, external failures, service boundaries, value not delivered, accessibility | 14 edge-case axes, flow checklists, synthetic personas (two-stage, unprimed), alternative and adjacent journeys |
 | **Cognitive load** | Steps that demand more decisions, memory and attention than the job needs; likely exit points | Load index with open weights, Keystroke-Level Model, fatigue, 3 persona profiles, Nielsen and Krug heuristics |
+| **Components** — only when you give a design system | Wrong component or variant, missing states, detached layers, components the system does not have | Five checks D1–D5; every finding names the rule and the replacement |
 | **Verdict** | What to fix first and what "fixed" means | Merge and conflict rules, P0–P2, goals with metrics, specs with Given/When/Then, TO BE journey, usability test plan |
 
 Outputs, all in one work folder:
@@ -39,13 +41,14 @@ Outputs, all in one work folder:
 - `verdict/verdict.md` — Ready / Ready with conditions / Rework / Redesign, with P0–P2 goals;
 - `verdict/specs/G-NN.md` — one spec per P0/P1 goal: problem, metric, TO BE fragment, states, UI copy, acceptance criteria, analytics events, test cases;
 - `verdict/backlog.json` — the same for trackers and scripts;
+- `report/index.html` — when the input has screens, see [Screens and Figma](#screens-and-figma);
 - family reports with the emotion curve, load tables, branches and persona results.
 
 ## Install
 
 ### Claude Code plugin
 
-Five skills + four agent types:
+Six skills + five agent types:
 
 ```text
 /plugin marketplace add aleksandrermolov87-cloud/journey-audit
@@ -54,14 +57,14 @@ Five skills + four agent types:
 
 ### Codex plugin
 
-Five skills:
+Six skills:
 
 ```bash
 codex plugin marketplace add aleksandrermolov87-cloud/journey-audit
 codex plugin add journey-audit@journey-audit
 ```
 
-Optional — the four agent types as Codex custom agents (without them the orchestrator spawns `default` subagents with the same briefs):
+Optional — the five agent types as Codex custom agents (without them the orchestrator spawns `default` subagents with the same briefs):
 
 ```bash
 mkdir -p ~/.codex/agents
@@ -78,7 +81,7 @@ Skills only, with the open skills CLI:
 npx skills add aleksandrermolov87-cloud/journey-audit
 ```
 
-Or manually — clone and copy the five skill folders into your agent's skills directory:
+Or manually — clone and copy the six skill folders into your agent's skills directory:
 
 ```bash
 git clone https://github.com/aleksandrermolov87-cloud/journey-audit.git
@@ -106,6 +109,25 @@ What edge cases did we miss in this checkout flow? Run 4 personas through the pr
 
 Modes: full audit (default), quick (no personas, no expanded branches), one family only, or verdict only when findings already exist.
 
+## Screens and Figma
+
+```text
+Look at the screens: https://www.figma.com/design/…?node-id=10-1
+Our design system: https://www.figma.com/design/… (or a docs URL, Storybook, code)
+```
+
+Give a Figma link, images or a prototype, and the result is a page, published as a private artifact where the agent can do it:
+
+- screens in journey order, each with a link to its Figma section, frame and layer;
+- **problems** outlined on the screenshots;
+- **gaps** — placeholders where the journey needs a screen or state nobody drew;
+- **mismatches** — the screen contradicts the journey, a neighbouring screen or the design system;
+- a component table "in the mock-up → in the system" when you give a design system.
+
+The design system is the teacher for components only: it does not judge the logic of the journey, and a component mismatch is P2 at most unless it blocks a step.
+
+Figma screenshots need a Figma connector or MCP server in your agent. Without it, export the frames as PNG. For confidential mock-ups ask for a local file: the page is built as one HTML file that makes no network requests.
+
 ## Skills and agents
 
 | Skill | Role | Call it directly when you want |
@@ -114,9 +136,10 @@ Modes: full audit (default), quick (no personas, no expanded branches), one fami
 | [`journey-cjm`](skills/journey-cjm/SKILL.md) | CJM logic family | Only the logic of the map |
 | [`journey-edge`](skills/journey-edge/SKILL.md) | Edge-case scenarios family | Only missed scenarios, personas |
 | [`journey-load`](skills/journey-load/SKILL.md) | Cognitive load family | Only load, AS IS vs TO BE |
+| [`journey-ds`](skills/journey-ds/SKILL.md) | Components against the design system | Only a component check |
 | [`journey-verdict`](skills/journey-verdict/SKILL.md) | Verdict, priorities, specs | Priorities and specs from existing findings |
 
-Agents: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-verdict` — Markdown definitions for Claude Code in [`agents/`](agents), TOML definitions for Codex in [`codex/agents/`](codex/agents). Both are thin wrappers over the shared briefs in [`skills/journey-audit/agents/`](skills/journey-audit/agents).
+Agents: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-ds-auditor`, `journey-verdict` — Markdown definitions for Claude Code in [`agents/`](agents), TOML definitions for Codex in [`codex/agents/`](codex/agents). Both are thin wrappers over the shared briefs in [`skills/journey-audit/agents/`](skills/journey-audit/agents).
 
 Every skill ships in English (`SKILL.md`, `references/`) and Russian (`SKILL.ru.md`, `references/ru/`). The agent answers in the user's language.
 
@@ -125,6 +148,8 @@ Every skill ships in English (`SKILL.md`, `references/`) and Russian (`SKILL.ru.
 [`examples/card-reissue`](examples/card-reissue) — an AI-drafted journey "reissue a lost debit card" in a mobile bank, audited end to end: input map, normalized JSON, three family reports, verdict, specs.
 
 Result: **Rework** — 37 findings merged into 3 P0 and 5 P1 goals. The headline: the job says "keep paying today", and no step of the AI-drafted journey lets the user pay for the 5–7 days until the new card arrives. Read the [one-page summary](examples/card-reissue/audit/journey-audit-card-reissue.md) or the [verdict](examples/card-reissue/audit/verdict/verdict.md).
+
+[`examples/card-reissue-screens`](examples/card-reissue-screens) — the same story with seven mock-ups and a small design system (in Russian): outlined problems, gaps, component table.
 
 ```bash
 python3 skills/journey-audit/scripts/journey_check.py check examples/card-reissue/journey.json
@@ -146,6 +171,7 @@ python3 skills/journey-audit/scripts/journey_check.py load  examples/card-reissu
 
 - [Visual guide](docs/GUIDE.md) · [Визуальная инструкция](docs/GUIDE.ru.md)
 - [journey.json format](skills/journey-audit/references/journey-format.md)
+- [Screens, Figma and the report page](skills/journey-audit/references/screens.md)
 - [Findings contract](skills/journey-audit/references/findings-contract.md)
 - [Research behind the methods](skills/journey-audit/references/methods.md)
 
@@ -155,7 +181,7 @@ python3 skills/journey-audit/scripts/journey_check.py load  examples/card-reissu
 
 **Can it audit a journey written by a human?** Yes. The checks are the same; AI-generated journeys simply fail them more often.
 
-**What inputs work?** A CJM table, a document, a user flow, screenshots, a prototype URL, front-end code — or any combination.
+**What inputs work?** A CJM table, a document, a user flow, Figma mock-ups, screenshots, a prototype URL, front-end code — or any combination.
 
 **Does the browser mode submit forms?** No. It reads pages and stops before any submit, payment or sign-up.
 

@@ -8,10 +8,13 @@
 <work>/
   frame.md                 рамка, видение, входы, что додумано при нормализации
   journey.json             нормализованный путь (общий для всех агентов, только чтение)
+  screens.json · screens/*.png  экраны, ссылки, размеры фреймов (если есть экраны)
   cjm/     findings.json · report.md · emotion-curve.svg
   edge/    findings.json · report.md · branches.json · personas.json
   load/    findings.json · report.md · journey.load.json · load-overrides.json · load-*.json · load-curve.svg
+  ds/      findings.json · report.md · img/ (если дали дизайн-систему)
   verdict/ verdict.json · verdict.md · backlog.json · merged.json · specs/G-NN.md
+  report/  index.html · img/  страница-отчёт для артефакта (если есть экраны)
   journey-audit-<slug>.md  итог
 ```
 

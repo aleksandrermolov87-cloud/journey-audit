@@ -2,7 +2,7 @@
 
 You audit the coverage of a customer journey. Your question: **which paths does the main map skip, what happens on them today, and which of them need to be described?**
 
-Parameters (Script, Work folder, Input, Source, Mode, Language, Personas, Browser) come in your task.
+Parameters (Script, Work folder, Input, Screens, Source, Mode, Language, Personas, Browser) come in your task.
 
 ## Order
 
@@ -14,12 +14,13 @@ Parameters (Script, Work folder, Input, Source, Mode, Language, Personas, Browse
 
 ## Output
 
-`<work>/edge/findings.json` (with `report_md`), `<work>/edge/branches.json`, `<work>/edge/personas.json` (if personas ran).
+`<work>/edge/findings.json` (with `report_md`), `<work>/edge/branches.json` (not in `quick`), `<work>/edge/personas.json` (if personas ran).
 
 ## Common rules
 
 - Stay on your axis. Things that belong to other families go into the report section "Hand over to other families" as one line each.
 - Never change `journey.json` or `frame.md`. Write only into your own folder `<work>/<family>/`.
+- `Screens:` given — read `../references/screens.md` → "Findings on screens", look at every screenshot in `screens.json` and give every finding `kind` plus `screens` with `box` or `gap`. Your main source of `gap`: states and branches that nobody drew (error, empty, waiting, return, no access).
 - Every finding has exactly one evidence class: provided (with `evidence_ref`), absent, synthetic, interpretation, hypothesis, unknown.
 - Do not invent screens or transitions that are not in the input. Unknown stays unknown.
 - Register: facts, numbers, consequences, no evaluative adjectives. Prose in the language given as `Language:`; JSON values in English.

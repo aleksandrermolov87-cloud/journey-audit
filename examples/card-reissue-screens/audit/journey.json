@@ -1,0 +1,218 @@
+{
+ "title": "Замена потерянной карты",
+ "source": "human",
+ "persona": {
+  "name": "47 лет, потерял кошелёк по дороге на работу",
+  "tech": "mid",
+  "patience": "low",
+  "context": "телефон, поезд, 10 минут",
+  "goal": "заблокировать карту и получить новую без визита в отделение"
+ },
+ "jtbd": "Чтобы никто не потратил мои деньги, а я мог платить сегодня",
+ "trigger": "Заметил на станции, что кошелька нет",
+ "scenario": "main",
+ "success": "Старая карта заблокирована, новая заказана, понятно, чем платить до её получения",
+ "owner_vision": [
+  {
+   "id": "V1",
+   "expect": "Карта блокируется в одно касание с главной",
+   "steps": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "origin": "owner"
+  },
+  {
+   "id": "V2",
+   "expect": "Платить можно в тот же день виртуальной картой",
+   "steps": [],
+   "origin": "owner"
+  },
+  {
+   "id": "V3",
+   "expect": "Дата доставки видна до подтверждения заказа",
+   "steps": [
+    "s9"
+   ],
+   "origin": "owner"
+  }
+ ],
+ "internal_terms": [
+  "BLOCKED_PERM"
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "stage": "Заметил",
+   "actor": "user",
+   "action": "Открывает приложение",
+   "response": "Главная с балансом и плиткой карты",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 4,
+    "uncertainty": 1,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Тревога: кошелька нет"
+  },
+  {
+   "id": "s2",
+   "stage": "Блокировка",
+   "actor": "user",
+   "action": "Нажимает на плитку карты",
+   "response": "Экран карты с 9 действиями",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 9,
+    "uncertainty": 1,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Нужно искать блокировку"
+  },
+  {
+   "id": "s3",
+   "stage": "Блокировка",
+   "actor": "user",
+   "action": "Нажимает «Заблокировать»",
+   "response": "Шторка: временно или навсегда",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 9,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Неясно, что выбрать"
+  },
+  {
+   "id": "s4",
+   "stage": "Блокировка",
+   "actor": "user",
+   "action": "Выбирает «Навсегда»",
+   "response": "Запрос отправлен",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 3,
+    "new_terms": 1,
+    "uncertainty": 2,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Варианты не объяснены",
+   "moment_of_truth": true,
+   "failure": "Выбрал «Временно»: новую карту заказать нельзя",
+   "recovery": "unknown"
+  },
+  {
+   "id": "s5",
+   "stage": "Блокировка",
+   "actor": "external",
+   "action": "Процессинг блокирует карту",
+   "response": "Ожидание ответа",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "wait_s": "unknown",
+    "uncertainty": 1
+   },
+   "failure": "Карта не заблокирована",
+   "recovery": "unknown"
+  },
+  {
+   "id": "s6",
+   "stage": "Блокировка",
+   "actor": "user",
+   "action": "Читает подтверждение",
+   "response": "«Деньги в безопасности», статус BLOCKED_PERM",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 2,
+    "new_terms": 1,
+    "klm": "M"
+   },
+   "feeling": 1,
+   "feeling_reason": "Деньги защищены"
+  },
+  {
+   "id": "s7",
+   "stage": "Новая карта",
+   "actor": "user",
+   "action": "Нажимает «Заказать новую карту»",
+   "response": "Форма доставки: адрес, квартира, имя",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 2,
+    "klm": "M P B B"
+   },
+   "feeling": 0,
+   "feeling_reason": "Ждал одно касание, получил форму"
+  },
+  {
+   "id": "s8",
+   "stage": "Новая карта",
+   "actor": "user",
+   "action": "Вводит адрес и имя",
+   "response": "Заполненная форма",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "fields": 3,
+    "memory_items": 1,
+    "context_switches": 1,
+    "klm": "M P B B K*50 M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Долгий ввод на ходу"
+  },
+  {
+   "id": "s9",
+   "stage": "Новая карта",
+   "actor": "user",
+   "action": "Подтверждает заказ",
+   "response": "Стоимость и срок доставки 5–7 дней",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 1,
+    "uncertainty": 1,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Неделя без карты и неожиданная плата",
+   "moment_of_truth": true
+  },
+  {
+   "id": "s10",
+   "stage": "Итог",
+   "actor": "user",
+   "action": "Возвращается на главную",
+   "response": "Главная",
+   "channel": "мобильное приложение",
+   "src": "journey-map.md + макет",
+   "load": {
+    "decisions": 1,
+    "max_options": 4,
+    "uncertainty": 2,
+    "klm": "M P B B"
+   },
+   "feeling": -1,
+   "feeling_reason": "Платить по-прежнему нечем"
+  }
+ ],
+ "branches": []
+}

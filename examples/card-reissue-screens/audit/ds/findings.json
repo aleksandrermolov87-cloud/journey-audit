@@ -1,0 +1,257 @@
+{
+  "family": "ds",
+  "journey": "journey.json",
+  "mode": "full",
+  "methods": [
+    "D1",
+    "D2",
+    "D3",
+    "D5"
+  ],
+  "not_checked": [
+    "D4 (detached, token) — нет данных слоёв Figma: ссылка на файл условная; токенов в переданной системе нет",
+    "Точные имена компонентов и вариантов в макете — определены по виду, а не по данным слоёв",
+    "Полная система Bank UI — передан только фрагмент из 5 компонентов: Button, Input, Badge, Sheet, ListRow",
+    "Состояния Pressed, Focus, Filled, Disabled — в макетах их нет, а карта пути потребности в них не называет"
+  ],
+  "summary": "7 экранов, 6 находок: wrong-component 1, wrong-variant 3, missing-state 1, not-in-system 1. Две мешают пути на s4: варианты блокировки без пояснений и необратимая кнопка в виде Primary. Экраны card, confirm и after совпадают с системой. D4 не проверена: нет данных слоёв.",
+  "report_md": "# Компоненты по дизайн-системе · Замена потерянной карты\n\nПроверено 7 экранов по фрагменту Bank UI (`source/design-system.md`), проверки D1–D5; D4 выполнить не удалось. Экраны смотрел как картинки. Рамки указаны в пикселях фрейма 390×844.\n\n## Чему учит система\n\n| Компонент | Для чего | Варианты | Состояния | Правило | Где |\n|---|---|---|---|---|---|\n| Button | Действие | Primary, Secondary, Danger | Default, Pressed, Loading, Disabled | Не больше одной Primary на экране; необратимое — только Danger | раздел Button |\n| Input | Ввод | Labeled, Search | Default, Focus, Filled, Error, Disabled | Подсказка внутри не заменяет подпись | раздел Input |\n| Badge | Статус объекта | Neutral, Positive, Negative | не описаны | Текст словами клиента, а не кодами | раздел Badge |\n| Sheet | Выбор из 2–5 вариантов | не описаны | не описаны | Каждый вариант — ListRow с заголовком и пояснением | раздел Sheet |\n| ListRow | Строка списка | Navigation, Value | не описаны | нет | раздел ListRow |\n\n## Опись\n\n| Экран | Компоненты | Итог |\n|---|---|---|\n| home | Плитка карты; ListRow / Value ×3, ListRow / Navigation ×2 | DS-06 |\n| card | ListRow / Navigation ×9 | совпадает |\n| dialog | Sheet; Button / Primary ×2, Button / Secondary | DS-01, DS-02, DS-05 |\n| blocked | Плитка карты; ListRow / Value с Badge; Button / Primary и Secondary | DS-04, DS-06 |\n| address | Input ×3 без подписи; Button / Primary | DS-03 |\n| confirm | ListRow / Value ×3; Button / Primary | совпадает |\n| after | ListRow / Value ×3, ListRow / Navigation ×2 | совпадает |\n\n## Находки\n\n| ID | Проверка | Важность | Шаги | Что не так | В макете | В системе |\n|---|---|---|---|---|---|---|\n| DS-01 | D1 | high | s4 | Варианты в шторке — кнопки без пояснений, а не ListRow | Button / Primary, две штуки, без пояснений | Sheet с ListRow: заголовок и пояснение |\n| DS-02 | D2 | medium | s4 | «Навсегда» выглядит так же, как «Временно»: Primary вместо Danger | Button / Primary | Button / Danger |\n| DS-03 | D2 | medium | s8 | У трёх полей формы нет подписи: её заменяет подсказка внутри | Поле с подсказкой внутри, без подписи | Input / Labeled |\n| DS-04 | D2 | medium | s6 | Статус блокировки — серая метка с кодом BLOCKED_PERM | Badge / Neutral (по виду), текст BLOCKED_PERM | Badge / Negative, текст словами клиента |\n| DS-05 | D3 | medium | s4, s5 | Для ожидания процессинга не нарисовано состояние Loading | Только Default | Button, состояние Loading |\n| DS-06 | D5 | low | s1, s6 | Плитки карты нет в переданном фрагменте системы | Плитка: название, баланс; обычный и серый вид | нет в системе |\n\n`blocks_journey: true` стоит у DS-01 и DS-02: обе вводят в заблуждение на s4. Исправлять их надо вместе.\n\n## Вопрос владельцу системы\n\nДля необратимого варианта внутри шторки правила расходятся: Sheet требует ListRow, Button требует Danger, а у ListRow опасного варианта нет. Предложение в DS-02 (выбор в ListRow, запуск кнопкой Danger) — вывод аудитора, а не правило Bank UI.\n\n## Передать другим семействам\n\n- edge: нет экрана на случай, когда процессинг не заблокировал карту (s5). В переданном фрагменте нет и компонента для такого сообщения.\n- edge: не нарисована ошибка в полях адреса и имени. У Input есть состояние Error, но в `journey.json` для s8 отказ не описан, поэтому находки здесь нет.\n- cjm: на confirm нет срока доставки, хотя карта пути и V3 его обещают.\n- cjm: на after нет ни карты, ни следа заказа.\n- load: «Заблокировать» — восьмая из девяти одинаковых строк на экране card.\n\n## Не проверено\n\n- D4 (detached, token) — нет данных слоёв Figma: ссылка на файл условная; токенов в переданной системе нет\n- Точные имена компонентов и вариантов в макете — определены по виду, а не по данным слоёв\n- Полная система Bank UI — передан только фрагмент из 5 компонентов: Button, Input, Badge, Sheet, ListRow\n- Состояния Pressed, Focus, Filled, Disabled — в макетах их нет, а карта пути потребности в них не называет\n\n## Заметки о методе\n\n1. **Нехватка состояния: `mismatch` или `gap`.** `screens.md` относит ненарисованное состояние к `gap`, а `journey-ds` требует для всего семейства `kind: \"mismatch\"`, хотя среди статусов есть `missing-state`. DS-05 записана как `mismatch`.\n2. **Класс доказательства для `missing-state`.** По контракту молчание макета — `absent`, по `component-check.md` компонент без правила — `interpretation`. Выбран второй вариант.\n3. **Конфликт правил внутри системы.** Инструкция не говорит, что делать, когда два правила системы спорят об одном элементе (Sheet и Button на s4). Конфликт вынесен в вопрос владельцу.\n4. **`root_cause`.** Пример в справочнике ставит `component-mismatch`, а контракт просит называть причину. Для DS-04 и DS-05 взяты `internal-language` и `unknown-wait`, чтобы вердикт мог объединить их с находками других семейств.\n5. **`missing-state` требует `failure` или `wait_s`.** У s8 поля `failure` нет, поэтому отсутствие ошибки в форме не стало находкой, хотя `SKILL.md` приводит похожий случай как пример блокирующей.\n6. **Важность и приоритет.** Сказано, что расхождение не выше P2, но шкалы `severity` для семейства нет, кроме `low` для `not-in-system`.\n7. **`url`.** Система — локальный файл без ссылок, поэтому `component.url` и `system_image` не заполнены.\n8. Кроме входа из задания открывался `source/mockups.html`; находки опираются на картинки, выводов об отвязанных слоях из HTML нет.\n",
+  "findings": [
+    {
+      "id": "DS-01",
+      "family": "ds",
+      "check": "D1",
+      "kind": "mismatch",
+      "severity": "high",
+      "steps": [
+        "s4"
+      ],
+      "screens": [
+        {
+          "id": "dialog",
+          "box": [
+            20,
+            621,
+            350,
+            122
+          ]
+        }
+      ],
+      "title": "Варианты в шторке нарисованы кнопками",
+      "detail": "Сама шторка выбрана верно. Но система требует, чтобы каждый вариант был строкой ListRow с заголовком и пояснением, а здесь две кнопки без пояснений.",
+      "evidence_class": "provided",
+      "evidence_ref": "source/design-system.md, Sheet; экран dialog",
+      "consequence": "Не видно, чем варианты отличаются.",
+      "fix_hint": "Заменить кнопки на две строки ListRow с пояснением. «Отмена» остаётся кнопкой Secondary.",
+      "confidence": "high",
+      "root_cause": "component-mismatch",
+      "component": {
+        "name": "Варианты блокировки",
+        "status": "wrong-component",
+        "in_design": "Button / Primary, две штуки, без пояснений",
+        "in_system": "Sheet с ListRow: заголовок и пояснение",
+        "rule": "В Sheet каждый вариант — ListRow с заголовком и пояснением"
+      },
+      "blocks_journey": true
+    },
+    {
+      "id": "DS-02",
+      "family": "ds",
+      "check": "D2",
+      "kind": "mismatch",
+      "severity": "medium",
+      "steps": [
+        "s4"
+      ],
+      "screens": [
+        {
+          "id": "dialog",
+          "box": [
+            20,
+            688,
+            350,
+            55
+          ]
+        },
+        {
+          "id": "dialog",
+          "box": [
+            20,
+            621,
+            350,
+            55
+          ]
+        }
+      ],
+      "title": "«Навсегда» выглядит так же, как «Временно»",
+      "detail": "Обе кнопки — Primary. По правилам системы необратимое действие оформляют как Danger, а Primary на экране может быть только одна.",
+      "evidence_class": "provided",
+      "evidence_ref": "source/design-system.md, Button; экран dialog",
+      "consequence": "Можно случайно закрыть карту насовсем.",
+      "fix_hint": "Выбирать вариант в ListRow, а кнопку, которая запускает блокировку навсегда, сделать Danger.",
+      "confidence": "high",
+      "root_cause": "component-mismatch",
+      "component": {
+        "name": "Кнопка «Навсегда»",
+        "status": "wrong-variant",
+        "in_design": "Button / Primary",
+        "in_system": "Button / Danger",
+        "rule": "Необратимое действие — только Danger; на экране не больше одной Primary"
+      },
+      "blocks_journey": true
+    },
+    {
+      "id": "DS-03",
+      "family": "ds",
+      "check": "D2",
+      "kind": "mismatch",
+      "severity": "medium",
+      "steps": [
+        "s8"
+      ],
+      "screens": [
+        {
+          "id": "address",
+          "box": [
+            20,
+            145,
+            350,
+            199
+          ]
+        }
+      ],
+      "title": "У трёх полей нет подписей, только подсказки внутри",
+      "detail": "Система требует подпись над полем, которая видна всегда. Здесь «Город, улица, дом», «Квартира» и «Имя на карте латиницей» написаны внутри полей.",
+      "evidence_class": "provided",
+      "evidence_ref": "source/design-system.md, Input → Labeled; экран address",
+      "consequence": "Подсказка обычно исчезает при вводе, и про латиницу приходится помнить.",
+      "fix_hint": "Взять Input / Labeled. Требование к латинице написать в подписи.",
+      "confidence": "high",
+      "root_cause": "component-mismatch",
+      "component": {
+        "name": "Поля адреса и имени",
+        "status": "wrong-variant",
+        "in_design": "Поле с подсказкой внутри, без подписи",
+        "in_system": "Input / Labeled",
+        "rule": "Подпись над полем видна всегда; подсказка внутри поля её не заменяет"
+      }
+    },
+    {
+      "id": "DS-04",
+      "family": "ds",
+      "check": "D2",
+      "kind": "mismatch",
+      "severity": "medium",
+      "steps": [
+        "s6"
+      ],
+      "screens": [
+        {
+          "id": "blocked",
+          "box": [
+            253,
+            356,
+            117,
+            23
+          ]
+        }
+      ],
+      "title": "Статус блокировки — серая метка с кодом",
+      "detail": "Для блокировки в системе есть красная метка Negative, а здесь серая. Текст BLOCKED_PERM — код, хотя система требует слов клиента.",
+      "evidence_class": "provided",
+      "evidence_ref": "source/design-system.md, Badge; экран blocked",
+      "consequence": "Человек ищет подтверждение блокировки и видит непонятный код.",
+      "fix_hint": "Заменить на Badge / Negative с текстом «Заблокирована навсегда».",
+      "confidence": "high",
+      "root_cause": "internal-language",
+      "component": {
+        "name": "Метка статуса карты",
+        "status": "wrong-variant",
+        "in_design": "Badge / Neutral (по виду), текст BLOCKED_PERM",
+        "in_system": "Badge / Negative, текст словами клиента",
+        "rule": "Negative — для «заблокировано» и отказа; текст — слова клиента, а не коды системы"
+      }
+    },
+    {
+      "id": "DS-05",
+      "family": "ds",
+      "check": "D3",
+      "kind": "mismatch",
+      "severity": "medium",
+      "steps": [
+        "s4",
+        "s5"
+      ],
+      "screens": [
+        {
+          "id": "dialog",
+          "box": [
+            20,
+            688,
+            350,
+            55
+          ]
+        }
+      ],
+      "title": "Не нарисована кнопка в состоянии загрузки",
+      "detail": "После «Навсегда» приложение ждёт ответа банка. В системе у кнопки есть состояние Loading, в макетах его нет. Возможно, оно нарисовано в другом файле.",
+      "evidence_class": "interpretation",
+      "evidence_ref": "source/design-system.md, Button → состояния; journey.json, s5.load.wait_s = unknown",
+      "consequence": "Неясно, сработало ли нажатие. Человек может нажать ещё раз.",
+      "fix_hint": "Нарисовать состояние Loading для кнопки, которая запускает блокировку.",
+      "confidence": "med",
+      "root_cause": "unknown-wait",
+      "component": {
+        "name": "Кнопка запуска блокировки",
+        "status": "missing-state",
+        "in_design": "Только Default",
+        "in_system": "Button, состояние Loading"
+      }
+    },
+    {
+      "id": "DS-06",
+      "family": "ds",
+      "check": "D5",
+      "kind": "mismatch",
+      "severity": "low",
+      "steps": [
+        "s1",
+        "s6"
+      ],
+      "screens": [
+        {
+          "id": "home",
+          "box": [
+            20,
+            108,
+            350,
+            140
+          ]
+        },
+        {
+          "id": "blocked",
+          "box": [
+            20,
+            108,
+            350,
+            140
+          ]
+        }
+      ],
+      "title": "Плитки карты нет в переданном фрагменте системы",
+      "detail": "Плитка с названием и балансом используется в двух видах: зелёная и серая для заблокированной карты. В переданном файле такого компонента нет. Файл назван фрагментом, поэтому плитка может быть в полной системе. Это не ошибка макета.",
+      "evidence_class": "absent",
+      "evidence_ref": "source/design-system.md — весь файл",
+      "consequence": "Вид заблокированной карты ничем не закреплён, и команды могут рисовать его по-разному.",
+      "fix_hint": "Спросить владельца Bank UI, есть ли плитка в полной системе. Если нет, ему решать, добавлять ли её с видом «заблокирована».",
+      "confidence": "med",
+      "root_cause": "component-not-in-system",
+      "component": {
+        "name": "Плитка карты",
+        "status": "not-in-system",
+        "in_design": "Плитка: название, баланс; обычный и серый вид",
+        "in_system": null
+      }
+    }
+  ]
+}

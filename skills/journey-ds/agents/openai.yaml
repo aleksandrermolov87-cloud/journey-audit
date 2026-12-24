@@ -1,0 +1,4 @@
+interface:
+  display_name: "Journey Design System"
+  short_description: "Check components against your design system"
+  default_prompt: "Do these screens use the right components from our design system?"

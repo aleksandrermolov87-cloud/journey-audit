@@ -15,6 +15,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python skills/journey-audit/scripts/journey_check.py check examples/card-reissue/journey.json
+      - name: Screens example builds
+        run: |
+          python skills/journey-audit/scripts/journey_check.py screens examples/card-reissue-screens/audit
+          python skills/journey-audit/scripts/journey_check.py findings examples/card-reissue-screens/audit
+          python skills/journey-audit/scripts/journey_check.py page examples/card-reissue-screens/audit --inline -o /tmp/page.html
       - name: Validate skill frontmatter
         run: |
           for f in skills/*/SKILL.md; do
