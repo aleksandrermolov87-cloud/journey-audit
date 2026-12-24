@@ -6,11 +6,13 @@ Commands:
   load     journey.json            cognitive load model: index, KLM time, fatigue, exit risk
   vision   journey.json            draft owner-vision coverage table
   curve    journey.json -o x.svg   emotion and load curve
-  findings <work>                  validate cjm/edge/load findings.json against the contract
+  findings <work>                  validate cjm/edge/load/ds findings.json against the contract
   merge    <work>                  cluster findings and compute starting scores for the verdict
   render   <work>                  expand report_md / verdict files into markdown files
+  screens  <work>                  validate screens.json: links, screenshots, frame sizes, steps without a screen
+  page     <work> [--inline]       build the screens report page: report/index.html + report/img/, or one file
 
-Options: --lang en|ru (output language), --json, --persona-tech, --persona-patience, --family.
+Options: --lang en|ru (output language), --json, --persona-tech, --persona-patience, --family, --inline.
 Weights of the load model are documented in skills/journey-load/references/cognitive-load.md;
 change both places together. Python 3.8+, standard library only.
 """
@@ -22,13 +24,15 @@ import os
 import re
 import sys
 
+import journey_page as jp
+
 # ---------------------------------------------------------------- vocabulary
 
 SEVERITIES = ("critical", "high", "medium", "low")
 EVIDENCE = ("provided", "absent", "synthetic", "interpretation", "hypothesis", "unknown")
 CONFIDENCE = ("high", "med", "low")
-FAMILIES = ("cjm", "edge", "load")
-PREFIX = {"cjm": "CJM-", "edge": "EDGE-", "load": "LOAD-"}
+FAMILIES = ("cjm", "edge", "load", "ds")  # ds is optional: it runs only when a design system is given
+PREFIX = {"cjm": "CJM-", "edge": "EDGE-", "load": "LOAD-", "ds": "DS-"}
 REQUIRED = ("id", "family", "check", "severity", "steps", "title", "evidence_class", "confidence")
 
 # Accept Russian legacy values in input so hand-written files in either language work.
@@ -520,8 +524,11 @@ def cmd_findings(work, only=None):
     errors, stats = [], {}
     ids = step_ids(work)
     files = read_findings(work)
+    screens = jp.load_screens(work)
     for fam in FAMILIES:
         if only and fam != only:
+            continue
+        if fam == "ds" and not only and fam not in files and not (screens or {}).get("design_system"):
             continue
         if fam not in files:
             errors.append(f"{fam}: missing {fam}/findings.json")
@@ -560,6 +567,7 @@ def cmd_findings(work, only=None):
                 for k in ("frequency", "impact"):
                     if f.get(k) not in (1, 2, 3):
                         errors.append(f"{where}: {k} must be 1–3")
+            errors += [f"{where}: {x}" for x in jp.check_finding(f, fam, screens)]
             if ids is not None and isinstance(f.get("steps"), list):
                 bad = [x for x in f["steps"] if x not in ids]
                 if bad:
@@ -582,12 +590,12 @@ CONF_W = {"high": 1.0, "med": 0.7, "low": 0.4}
 IMPACT_BY_SEV = {"critical": 3, "high": 2, "medium": 1, "low": 1}
 
 
-def cmd_merge(work):
+def build_clusters(work):
     files = read_findings(work)
     main_ids = set()
-    jp = os.path.join(work, "journey.json")
-    if os.path.exists(jp):
-        main_ids = {str(s.get("id")) for s in load_journey(jp)["steps"]}
+    path = os.path.join(work, "journey.json")
+    if os.path.exists(path):
+        main_ids = {str(s.get("id")) for s in load_journey(path)["steps"]}
     items = [f for fam in FAMILIES for f in (files.get(fam, {}).get("findings") or [])]
     for f in items:
         f["severity"] = norm_sev(f.get("severity"))
@@ -611,13 +619,17 @@ def cmd_merge(work):
         groups.setdefault(find(i), []).append(items[i])
     clusters = []
     for n, members in enumerate(groups.values(), 1):
-        sev = min((m["severity"] for m in members), key=lambda x: SEVERITIES.index(x) if x in SEVERITIES else 9)
-        conf = max((m.get("confidence", "low") for m in members), key=lambda c: CONF_W.get(c, 0))
+        # A component mismatch does not raise a journey problem unless it blocks the journey.
+        ranked = [m for m in members if m.get("family") != "ds" or m.get("blocks_journey")]
+        only_ds = not ranked
+        ranked = ranked or members
+        sev = min((m["severity"] for m in ranked), key=lambda x: SEVERITIES.index(x) if x in SEVERITIES else 9)
+        conf = max((m.get("confidence", "low") for m in ranked), key=lambda c: CONF_W.get(c, 0))
         steps = sorted({x for m in members for x in (m.get("steps") or [])})
         fams = sorted({m.get("family") for m in members})
         on_main = not steps or any(x in main_ids for x in steps)
-        freq = max([m["frequency"] for m in members if m.get("frequency") in (1, 2, 3)] or [3 if on_main else 1])
-        imp = max([m["impact"] for m in members if m.get("impact") in (1, 2, 3)] or [IMPACT_BY_SEV.get(sev, 1)])
+        freq = max([m["frequency"] for m in ranked if m.get("frequency") in (1, 2, 3)] or [3 if on_main else 1])
+        imp = max([m["impact"] for m in ranked if m.get("impact") in (1, 2, 3)] or [IMPACT_BY_SEV.get(sev, 1)])
         confirm = 1 + 0.25 * (len(fams) - 1)
         score = SEV_W.get(sev, 1) * CONF_W.get(conf, 0.4) * freq * imp * confirm / 2  # effort M = 2
         if sev == "critical" and conf in ("high", "med"):
@@ -628,6 +640,8 @@ def cmd_merge(work):
             prio = "P2"
         else:
             prio = "deferred"
+        if only_ds:
+            prio = "deferred" if all(jp.not_in_system(m) for m in members) else "P2"
         clusters.append({
             "cluster": f"K-{n:02d}", "priority_hint": prio, "score": round(score, 1), "severity": sev,
             "confidence": conf, "frequency": freq, "impact": imp, "families": fams, "steps": steps,
@@ -638,9 +652,56 @@ def cmd_merge(work):
         })
     order = {"P0": 0, "P1": 1, "P2": 2, "deferred": 3}
     clusters.sort(key=lambda c: (order[c["priority_hint"]], -c["score"]))
-    print(json.dumps({"total_findings": len(items), "clusters": clusters,
-                      "note": "Effort assumed M=2; priority is a hint, the verdict agent decides."},
-                     ensure_ascii=False, indent=1))
+    return {"total_findings": len(items), "clusters": clusters,
+            "note": "Effort assumed M=2; priority is a hint, the verdict agent decides."}
+
+
+def cmd_merge(work):
+    print(json.dumps(build_clusters(work), ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------- screens
+
+def cmd_screens(work):
+    steps, path = None, os.path.join(work, "journey.json")
+    if os.path.exists(path):
+        steps = {str(s.get("id")): s.get("actor", "user") for s in load_journey(path)["steps"]}
+    errors, warnings = jp.check_screens(work, steps)
+    for w in warnings:
+        print("  ! " + w)
+    if errors:
+        print(t("contract_err", n=len(errors)))
+        for e in errors:
+            print("  - " + e)
+        sys.exit(1)
+    print(t("contract_ok"))
+
+
+def cmd_page(work, inline=False, out=None, font_dir=None):
+    man = jp.load_screens(work)
+    if man is None:
+        sys.exit("page: no screens.json in the work folder")
+    errors, _ = jp.check_screens(work)
+    if errors:
+        sys.exit("page: fix screens.json first:\n  - " + "\n  - ".join(errors))
+    files = read_findings(work)
+    if not files:
+        sys.exit("page: no findings yet")
+    backlog, path = {}, os.path.join(work, "verdict", "backlog.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            backlog = json.load(f)
+    clusters = build_clusters(work)["clusters"]
+    for doc in files.values():
+        for f in doc.get("findings") or []:
+            f["severity"] = norm_sev(f.get("severity"))
+    out, size, images = jp.write_page(work, man, load_journey(os.path.join(work, "journey.json")), files, clusters,
+                                      backlog, LANG, inline, out, font_dir)
+    print(f"page: {out} ({size // 1024} KB, images: {len(images)})")
+    for x in images:
+        print("  " + x)
+    if size > jp.PAGE_LIMIT:
+        print("  ! over 16 MB: too large to publish as one page, use folder mode")
 
 
 # ---------------------------------------------------------------- render
@@ -671,14 +732,16 @@ def cmd_render(work):
 def main():
     global LANG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "load", "vision", "curve", "findings", "merge", "render"])
-    ap.add_argument("target", help="journey.json; for findings, merge and render: the work folder")
+    ap.add_argument("command", choices=["check", "load", "vision", "curve", "findings", "merge", "render", "screens", "page"])
+    ap.add_argument("target", help="journey.json; for findings, merge, render, screens and page: the work folder")
     ap.add_argument("--lang", choices=["en", "ru"], default=os.environ.get("JOURNEY_AUDIT_LANG", "en"))
     ap.add_argument("--persona-tech", choices=["low", "mid", "high"])
     ap.add_argument("--persona-patience", choices=["low", "mid", "high"])
     ap.add_argument("--family", choices=list(FAMILIES), help="findings: validate one family only")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
-    ap.add_argument("-o", "--out", default="journey-curve.svg")
+    ap.add_argument("--inline", action="store_true", help="page: one self-contained file, no network requests")
+    ap.add_argument("--font-dir", help="page: embed Styrene from this folder (your licence must allow web embedding)")
+    ap.add_argument("-o", "--out", help="curve: svg path (journey-curve.svg); page: html path")
     a = ap.parse_args()
     LANG = a.lang
     if a.command == "findings":
@@ -687,6 +750,10 @@ def main():
         return cmd_merge(a.target)
     if a.command == "render":
         return cmd_render(a.target)
+    if a.command == "screens":
+        return cmd_screens(a.target)
+    if a.command == "page":
+        return cmd_page(a.target, a.inline, a.out, a.font_dir)
     data = load_journey(a.target)
     if a.command == "check":
         res = cmd_check(data)
@@ -700,7 +767,7 @@ def main():
         res = cmd_load(data, a.persona_tech, a.persona_patience)
         print(json.dumps(res, ensure_ascii=False, indent=1)) if a.json else print_load(res)
     else:
-        cmd_curve(data, a.out, a.persona_tech, a.persona_patience)
+        cmd_curve(data, a.out or "journey-curve.svg", a.persona_tech, a.persona_patience)
 
 
 if __name__ == "__main__":

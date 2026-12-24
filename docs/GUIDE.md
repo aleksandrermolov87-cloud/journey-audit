@@ -32,17 +32,17 @@ A journey written by an AI model is usually too smooth. Three independent audito
 
 ```mermaid
 flowchart LR
-    A[Your agent] -->|Claude Code plugin| P[journey-audit plugin<br/>5 skills + 4 agents]
-    A -->|Codex plugin| X[journey-audit plugin<br/>5 skills + 4 TOML agents]
+    A[Your agent] -->|Claude Code plugin| P[journey-audit plugin<br/>6 skills + 5 agents]
+    A -->|Codex plugin| X[journey-audit plugin<br/>6 skills + 5 TOML agents]
     X --> R
-    A -->|skills CLI| S[5 skills]
+    A -->|skills CLI| S[6 skills]
     A -->|git clone + copy| M[skills folder]
     P --> R[Ready]
     S --> R
     M --> R
 ```
 
-Pick one path from the [README](../README.md#install). The Claude Code plugin also registers the four agent types (in Codex, copy `codex/agents/*.toml` to `~/.codex/agents/`), so the auditors run as real parallel subagents. With the skills-only paths the orchestrator launches general-purpose subagents with the same briefs; without any subagents it runs the auditors one after another.
+Pick one path from the [README](../README.md#install). The Claude Code plugin also registers the five agent types (in Codex, copy `codex/agents/*.toml` to `~/.codex/agents/`), so the auditors run as real parallel subagents. With the skills-only paths the orchestrator launches general-purpose subagents with the same briefs; without any subagents it runs the auditors one after another.
 
 ## 3. Prepare the input
 
@@ -215,6 +215,8 @@ Read in this order: `journey-audit-<slug>.md` → `verdict/verdict.md` → the s
 | `hypothesis` | A claim about real users without data | Validate with people |
 | `unknown` | Not enough information | Get the information |
 
+With screens in the input, start from `report/index.html`: problems are outlined on the screenshots, missing screens stand as placeholders, every screen links to Figma. With a design system a fourth auditor, `journey-ds-auditor`, adds `ds/report.md` and the component table. Details: [screens.md](../skills/journey-audit/references/screens.md).
+
 ## 9. Running one family only
 
 | You want | Ask for | Skill |
@@ -222,6 +224,7 @@ Read in this order: `journey-audit-<slug>.md` → `verdict/verdict.md` → the s
 | Logic of the map | "check only the logic of this CJM" | `journey-cjm` |
 | Missing scenarios | "what edge cases did we miss" | `journey-edge` |
 | Load | "where will users get tired" | `journey-load` |
+| Components | "check the screens against our design system" | `journey-ds` |
 | Priorities from existing findings | "prioritize and write specs" | `journey-verdict` |
 
 ## 10. The script
@@ -234,7 +237,9 @@ Read in this order: `journey-audit-<slug>.md` → `verdict/verdict.md` → the s
 | `load journey.json --persona-tech low --persona-patience low` | Load index, KLM, fatigue, exit points |
 | `vision journey.json` | Draft vision coverage (by step links — always review) |
 | `curve journey.json -o curve.svg` | Emotion + load chart |
-| `findings <work>` | Validate the three findings files |
+| `findings <work>` | Validate the findings files |
+| `screens <work>` | Validate screens.json: links, screenshots, frame sizes, steps without a screen |
+| `page <work>` | Build the screens report page; `--inline` — one file without network requests |
 | `merge <work>` | Starting clusters and scores for the verdict |
 | `render <work>` | Expand reports and verdict files into markdown |
 

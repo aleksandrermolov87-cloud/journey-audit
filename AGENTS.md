@@ -4,7 +4,7 @@ Instructions for coding agents that do not load Agent Skills automatically.
 
 ## What this repository is
 
-Five skills for auditing a customer journey map (CJM), user flow or service scenario:
+Six skills for auditing a customer journey map (CJM), user flow, service scenario or its screens:
 
 | Path | Role |
 |---|---|
@@ -12,6 +12,7 @@ Five skills for auditing a customer journey map (CJM), user flow or service scen
 | `skills/journey-cjm/SKILL.md` | CJM logic family |
 | `skills/journey-edge/SKILL.md` | Secondary and edge-case scenarios family |
 | `skills/journey-load/SKILL.md` | Simulated cognitive load family |
+| `skills/journey-ds/SKILL.md` | Components against a design system family |
 | `skills/journey-verdict/SKILL.md` | Verdict, priorities, specs family |
 
 Russian instructions: `SKILL.ru.md` and `references/ru/` next to each skill.
@@ -19,9 +20,10 @@ Russian instructions: `SKILL.ru.md` and `references/ru/` next to each skill.
 ## When a user asks to audit, review or validate a journey
 
 1. Read `skills/journey-audit/SKILL.md` and follow it.
-2. If you can run subagents, launch the three auditors in parallel with the briefs in `skills/journey-audit/agents/`.
+2. If you can run subagents, launch the auditors in parallel (the design system auditor only when a design system is given) with the briefs in `skills/journey-audit/agents/`.
 3. If you cannot, run the auditors one after another, each from a clean context: read only that auditor's brief and its family skill.
 4. Run the verdict last.
+5. If the input has screens (Figma, images, prototype), follow `skills/journey-audit/references/screens.md` and build the report page.
 
 ## Helper script
 
@@ -29,7 +31,7 @@ Russian instructions: `SKILL.ru.md` and `references/ru/` next to each skill.
 python3 skills/journey-audit/scripts/journey_check.py --help
 ```
 
-Python 3.8+, standard library only. Commands: check, load, vision, curve, findings, merge, render. `--lang ru` for Russian output.
+Python 3.8+, standard library only. Commands: check, load, vision, curve, findings, merge, render, screens, page. `--lang ru` for Russian output.
 
 ## Tests
 

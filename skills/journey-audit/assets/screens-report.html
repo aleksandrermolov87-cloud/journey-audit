@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+{{FONT}}
+<style>
+/* Look: light and dark palette, device frames, callouts and thesis rows follow the pitch-deck screen mock-ups. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f3,#060606);--ink:light-dark(#141414,#fff);--ink2:light-dark(#3d3d3d,#d4d4d4);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#dededd,#2e2e2e);--axis:light-dark(#8f8f8f,#6e6e6e);--card:light-dark(#fff,#161616);--fill:light-dark(#e9e9e8,#161616);--body:light-dark(#141414,#262626);--edge:light-dark(#141414,#4a4a4a);--accent:#ef3124;--accent-ink:light-dark(#c41e12,#ff5a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Styrene A LC","Styrene A","Styrene A Web",Manrope,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+b,strong,h1,h2,h3,h4{font-weight:700}
+.w{max-width:1240px;margin:auto;padding-inline:20px}
+h1{font-size:clamp(28px,4.3vw,46px);line-height:1.1;letter-spacing:-.015em;margin:14px 0 16px;max-width:24ch;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0}
+h3{font-size:19px;line-height:1.25;margin:0}
+p{margin:0;max-width:68ch}
+.mute{color:var(--mute);font-size:14px}
+header{padding-top:34px}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}
+.top p{color:var(--ink2)}.top p b{color:var(--ink)}
+/* thesis rows: big number, short label, thin rules */
+.nums div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.3}
+.nums div:first-child{border-top:0}
+.nums b{font-size:42px;line-height:1;letter-spacing:-.02em}
+.nums .key b{color:var(--accent-ink)}
+/* devices */
+.phone{background:var(--body);border:1px solid var(--edge);border-radius:34px;padding:8px;width:100%}
+.phone .shot,.phone .shot img{border-radius:26px}
+.phone .scroll-y{border-radius:26px}
+.browser{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:0 6px 6px;width:100%}
+.bar{height:36px;display:flex;align-items:center;gap:7px;padding-inline:10px}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--axis)}
+.bar span{margin:auto;padding:3px 16px;border-radius:12px;background:var(--bg);color:var(--mute);font-size:13px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;translate:-24px}
+.phone.none{background:var(--fill);border:2px dashed var(--axis);aspect-ratio:286/605;display:grid;align-content:center;gap:12px;padding:24px 20px}
+.none strong{font-size:20px;line-height:1.2}
+.none ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink2)}.none li::marker{color:var(--accent)}
+.shot{position:relative;width:100%}
+.shot img{display:block;width:100%;height:auto}
+.empty{aspect-ratio:9/19.5;display:grid;place-items:center;background:var(--fill);color:var(--mute)}
+.browser .empty{aspect-ratio:16/10}
+.scroll-y{max-height:640px;overflow-y:auto}
+/* phone flow: screens in a row, arrows between them */
+.strip{margin-top:30px;overflow-x:auto;border-block:1px solid var(--rule)}
+.strip .w{display:flex;gap:44px;padding-block:28px 22px;padding-inline:max(20px,calc((100vw - 1240px)/2 + 20px));margin:0;width:max-content;max-width:none}
+.strip a{position:relative;flex:none;width:122px;color:inherit;text-decoration:none;font-size:14px;line-height:1.25;text-align:center}
+.strip a.wide{width:320px}
+.strip a>b{display:block;margin-top:12px}
+.strip a:hover>b{color:var(--accent-ink)}
+.strip a:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 7px);top:128px;width:28px;height:1.5px;background:var(--axis)}
+.strip a:not(:last-child)::before{content:"";position:absolute;left:calc(100% + 29px);top:125px;border:4px solid transparent;border-left:7px solid var(--axis)}
+.thumb.phone{height:256px;padding:4px;border-radius:18px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border-radius:14px}
+.thumb.none{padding:10px;place-items:center;aspect-ratio:auto;color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+/* markers: the kind is told by shape, red is only for problems */
+.n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:12px;font-weight:700;font-size:13px;line-height:1;text-decoration:none;background:var(--ink);color:var(--bg);border:2px solid transparent}
+.n.problem{background:#d3281c;color:#fff}
+.n.mismatch{border-radius:5px}
+.n.gap{border-radius:5px;background:var(--bg);color:var(--ink);border:2px dashed var(--axis)}
+.mark{position:absolute;border-radius:6px;outline:3px solid #ef3124;outline-offset:1px;box-shadow:0 0 0 6px #fffc}
+.mark.mismatch{outline-color:#141414}
+.mark:hover{background:#ef312422}
+.shot>.n{position:absolute;z-index:2;background:#141414;color:#fff;box-shadow:0 0 0 2px #fff}
+.shot>.n.problem{background:#d3281c}
+.lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.lead path{fill:none;stroke:var(--axis);stroke-width:1.25}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+button,.open{font:500 15px/1.2 "Styrene A LC","Styrene A","Styrene A Web",Manrope,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;flex:none;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.open:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{padding-block:52px 8px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:56px 44px}
+.grid.one{grid-template-columns:minmax(0,1fr)}
+article{position:relative;display:grid;grid-template-columns:286px minmax(0,1fr);gap:40px;align-items:start}
+article.wide{grid-template-columns:minmax(0,1fr);gap:26px}
+article>div:nth-child(2){display:grid;gap:18px;justify-items:start}
+article.wide>div:nth-child(2){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));justify-items:stretch;align-items:start}
+article.wide>div:nth-child(2)>h3,article.wide>div:nth-child(2)>.also{grid-column:1/-1}
+article.wide .open{justify-self:start}
+.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;border-top:1px solid var(--rule);padding-top:16px;width:100%;align-items:center}
+.f>:not(.n){grid-column:2}
+.f>.tag{color:var(--mute);font-size:14px;display:flex;align-items:baseline;gap:8px}
+.tag b{font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--ink)}.tag .p0{color:var(--accent-ink)}.tag .p2{color:var(--mute)}
+.f:target h4{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.f h4{margin:2px 0;font-size:17px;line-height:1.28}
+.f p{font-size:15px;color:var(--ink2)}.f p b{color:var(--ink)}
+.f p.mute{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.also{font-size:15px;line-height:1.9;color:var(--ink2)}
+.crop{position:relative;overflow:hidden;width:100%;border:1px solid var(--rule);border-radius:10px;margin-block:4px}
+.crop img{position:absolute;max-width:none;height:auto}
+.loose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 44px;margin-top:22px}
+/* before and after: mock-up on the left, system on the right */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;border-top:1px solid var(--rule);padding-block:24px}
+.cmp>div>.mute:first-child{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px}
+.cmp>div:nth-child(2)>.mute:first-child{color:var(--accent-ink)}
+.cmp>div:first-child{position:relative}
+.cmp>div:first-child::after{content:"";position:absolute;left:calc(100% + 8px);top:80px;width:22px;height:1.5px;background:var(--axis)}
+.cmp>div:first-child::before{content:"";position:absolute;left:calc(100% + 24px);top:77px;border:4px solid transparent;border-left:7px solid var(--axis)}
+.cmp .f{border:0;padding:0}
+.box{background:var(--card);border-radius:14px;padding:18px;min-height:104px;display:grid;align-content:center;justify-items:start;gap:10px;font-size:15px}
+.box img{max-width:100%;height:auto}.box .crop img{max-width:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin-top:52px;padding-block:32px 60px;border-top:1px solid var(--rule)}
+.cols ul{padding-left:18px;margin:12px 0 0;font-size:15px;color:var(--ink2)}.cols li{margin-bottom:8px}.cols li::marker{color:var(--accent)}
+summary{font-weight:700;font-size:19px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:18px}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp>:last-child{grid-column:1/-1}}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr);gap:24px}article>.phone{max-width:300px;margin-inline:auto}.lead{display:none}.box{padding:12px}.strip .w{gap:40px}}
+</style></head><body>
+<header><div class="w"><p class="mute">{{KICKER}}</p>
+<div class="top"><div><h1>{{H1}}</h1><p>{{LEAD}}</p></div><div class="nums">{{NUMS}}</div></div></div>
+<div class="strip" tabindex="0" role="group" aria-label="{{STRIP_LABEL}}"><div class="w">{{STRIP}}</div></div></header>
+<nav aria-label="{{FILTER_LABEL}}"><div class="w" id="tabs">{{TABS}}</div></nav>
+<main class="w" id="main">{{MAIN}}</main>
+<div class="w cols">{{LISTS}}</div>
+<script>{
+const tabs=document.getElementById('tabs'),all=q=>document.querySelectorAll(q);
+const show=k=>{
+ for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.f===k);
+ for(const f of all('.f'))f.hidden=k!=='all'&&f.dataset.k!==k;
+ for(const m of all('.shot>a'))m.hidden=k!=='all'&&!m.classList.contains(k);
+ for(const a of all('article,.cmp'))a.hidden=k!=='all'&&!a.dataset.kinds.split(' ').includes(k);
+ for(const s of all('main section'))s.hidden=k!=='all'&&!s.querySelector('article:not([hidden]),.cmp:not([hidden]),.loose .f:not([hidden])');
+};
+// Callout lines from the marker on the screen to its finding, as in the deck mock-ups.
+const lines=()=>{for(const a of all('article:not(.wide)')){
+ a.querySelector('.lead')?.remove();
+ const phone=a.querySelector('.phone'),o=a.getBoundingClientRect();
+ if(!phone||!o.width||a.querySelector('.scroll-y'))continue;
+ const edge=phone.getBoundingClientRect().right-o.left+10;let d='';
+ for(const f of a.querySelectorAll('.f:not([hidden])')){
+  const m=a.querySelector('.shot>.n[href="#'+f.id+'"]');if(!m||m.hidden)continue;
+  const p=m.getBoundingClientRect(),q=f.querySelector('.n').getBoundingClientRect(),y=p.top+p.height/2-o.top;
+  // a line through another marker would point at the wrong finding
+  if([...a.querySelectorAll('.shot>.n:not([hidden])')].some(x=>{const r=x.getBoundingClientRect();return x!==m&&r.left>=p.left&&r.right>p.right&&r.top<p.top+p.height/2&&r.bottom>p.top+p.height/2}))continue;
+  d+='M'+(p.right-o.left)+' '+y+'H'+edge+'L'+(q.left-o.left-5)+' '+(q.top+q.height/2-o.top);
+ }
+ if(d)a.insertAdjacentHTML('beforeend','<svg class="lead" aria-hidden="true"><path d="'+d+'"/></svg>');
+}};
+const watch=new ResizeObserver(()=>requestAnimationFrame(lines));watch.observe(document.getElementById('main'));
+document.fonts?.ready.then(lines);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.f);lines();document.getElementById('main').scrollIntoView()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&!t.getClientRects().length){show('all');lines()}}},true);
+}</script></body></html>

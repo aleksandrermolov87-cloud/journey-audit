@@ -1,0 +1,253 @@
+{
+ "tech": "low",
+ "patience": "low",
+ "rows": [
+  {
+   "id": "s1",
+   "stage": "Заметил",
+   "actor": "user",
+   "index": 10.0,
+   "level": "низкая",
+   "fatigue": 10.0,
+   "klm_s": 2.65,
+   "drivers": "неясность 8",
+   "parts": {
+    "decisions": 0.0,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 8.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s2",
+   "stage": "Блокировка",
+   "actor": "user",
+   "index": 32.0,
+   "level": "умеренная",
+   "fatigue": 39.5,
+   "klm_s": 2.65,
+   "drivers": "решения 18, неясность 8",
+   "parts": {
+    "decisions": 17.6,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 8.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s3",
+   "stage": "Блокировка",
+   "actor": "user",
+   "index": 28.3,
+   "level": "умеренная",
+   "fatigue": 57.9,
+   "klm_s": 2.65,
+   "drivers": "решения 23",
+   "parts": {
+    "decisions": 22.6,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 0.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s4",
+   "stage": "Блокировка",
+   "actor": "user",
+   "index": 47.5,
+   "level": "умеренная",
+   "fatigue": 90.9,
+   "klm_s": 2.65,
+   "drivers": "решения 16, неясность 16",
+   "parts": {
+    "decisions": 16.0,
+    "fields": 0.0,
+    "terms": 6.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 16.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s5",
+   "stage": "Блокировка",
+   "actor": "external",
+   "index": 10.0,
+   "level": "низкая",
+   "fatigue": 68.2,
+   "klm_s": 0.0,
+   "drivers": "неясность 8",
+   "parts": {
+    "decisions": 0.0,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 8.0
+   },
+   "exit_risk": [],
+   "notes": [
+    "ожидание не оценено"
+   ],
+   "feeling": null
+  },
+  {
+   "id": "s6",
+   "stage": "Блокировка",
+   "actor": "user",
+   "index": 7.5,
+   "level": "низкая",
+   "fatigue": 58.6,
+   "klm_s": 1.35,
+   "drivers": "термины 6",
+   "parts": {
+    "decisions": 0.0,
+    "fields": 0.0,
+    "terms": 6.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 0.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": 1
+  },
+  {
+   "id": "s7",
+   "stage": "Новая карта",
+   "actor": "user",
+   "index": 17.4,
+   "level": "низкая",
+   "fatigue": 61.4,
+   "klm_s": 2.65,
+   "drivers": "решения 14",
+   "parts": {
+    "decisions": 13.9,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 0.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 0.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": 0
+  },
+  {
+   "id": "s8",
+   "stage": "Новая карта",
+   "actor": "user",
+   "index": 31.9,
+   "level": "умеренная",
+   "fatigue": 77.9,
+   "klm_s": 35.6,
+   "drivers": "память 12, поля 8",
+   "parts": {
+    "decisions": 0.0,
+    "fields": 7.5,
+    "terms": 6.0,
+    "memory": 12.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 0.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s9",
+   "stage": "Новая карта",
+   "actor": "user",
+   "index": 41.2,
+   "level": "умеренная",
+   "fatigue": 99.7,
+   "klm_s": 2.65,
+   "drivers": "неясность 16, решения 11",
+   "parts": {
+    "decisions": 11.0,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 6.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 16.0
+   },
+   "exit_risk": [],
+   "notes": [],
+   "feeling": -1
+  },
+  {
+   "id": "s10",
+   "stage": "Итог",
+   "actor": "user",
+   "index": 47.5,
+   "level": "умеренная",
+   "fatigue": 122.3,
+   "klm_s": 2.65,
+   "drivers": "решения 16, неясность 16",
+   "parts": {
+    "decisions": 16.0,
+    "fields": 0.0,
+    "terms": 0.0,
+    "memory": 6.0,
+    "context": 0.0,
+    "wait": 0.0,
+    "uncertainty": 16.0
+   },
+   "exit_risk": [
+    "усталость ≥ 100 при эмоции ≤ −1"
+   ],
+   "notes": [],
+   "feeling": -1
+  }
+ ],
+ "total_klm_s": 55.5,
+ "peak": {
+  "id": "s4",
+  "stage": "Блокировка",
+  "actor": "user",
+  "index": 47.5,
+  "level": "умеренная",
+  "fatigue": 90.9,
+  "klm_s": 2.65,
+  "drivers": "решения 16, неясность 16",
+  "parts": {
+   "decisions": 16.0,
+   "fields": 0.0,
+   "terms": 6.0,
+   "memory": 0.0,
+   "context": 0.0,
+   "wait": 0.0,
+   "uncertainty": 16.0
+  },
+  "exit_risk": [],
+  "notes": [],
+  "feeling": -1
+ }
+}

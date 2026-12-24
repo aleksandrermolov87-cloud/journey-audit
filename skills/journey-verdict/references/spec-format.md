@@ -67,6 +67,9 @@ The orchestrator expands `files` with `journey_check.py render <work>`.
 {
   "verdict": "Ready | Ready with conditions | Rework | Redesign",
   "verdict_reason": "one line",
+  "headline": "main conclusion as a sentence, up to 70 characters: title of the screens page",
+  "owner_decisions": ["questions tied to no goal, e.g. a component missing from the design system"],
+  "keep": ["what works and must stay, including useful friction"],
   "goals": [
     {
       "id": "G-01", "priority": "P0", "title": "…",
