@@ -1,6 +1,6 @@
 ---
 name: journey-verdict
-description: Verdict agent for the journey-audit orchestrator: merges findings of the three auditors, resolves conflicts, decides the verdict, sets priorities P0–P2 and goals with metrics, writes fix specs with acceptance criteria, TO BE and a validation plan. Use after the three journey-audit auditors have finished.
+description: "Verdict agent for the journey-audit orchestrator: merges findings of the three auditors, resolves conflicts, decides the verdict, sets priorities P0–P2 and goals with metrics, writes fix specs with acceptance criteria, TO BE and a validation plan. Use after the three journey-audit auditors have finished."
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: inherit
 maxTurns: 60

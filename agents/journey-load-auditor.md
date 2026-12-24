@@ -1,6 +1,6 @@
 ---
 name: journey-load-auditor
-description: Cognitive load auditor for the journey-audit orchestrator: per-step load index, KLM time, fatigue, exit points, persona profiles, Nielsen and Krug heuristics, intrinsic vs extraneous load. Writes load/findings.json under the shared findings contract. Use when journey-audit launches the load audit of a customer journey.
+description: "Cognitive load auditor for the journey-audit orchestrator: per-step load index, KLM time, fatigue, exit points, persona profiles, Nielsen and Krug heuristics, intrinsic vs extraneous load. Writes load/findings.json under the shared findings contract. Use when journey-audit launches the load audit of a customer journey."
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: inherit
 maxTurns: 60

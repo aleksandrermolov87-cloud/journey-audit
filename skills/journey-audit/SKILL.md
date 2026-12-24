@@ -3,7 +3,7 @@ name: journey-audit
 description: Audit a customer journey map (CJM), user flow, service scenario or its screens (Figma mock-ups, screenshots, prototype) with parallel auditors — CJM logic, edge cases, simulated cognitive load and, when a design system is given, its components — plus a verdict with priorities P0–P2, goals with metrics and fix specs. For screens it builds a report page (artifact) with links to Figma sections, screenshots with outlined problems, gaps and mismatches. Use when the user asks to review, audit or validate a CJM, user journey, onboarding or checkout flow, to look at screens or mock-ups; asks "what did we miss", "find edge cases", "where will users drop off", "estimate cognitive load", "run synthetic users", "what should we fix first", "write specs to fix the flow". Russian — «проверь CJM», «аудит клиентского пути», «посмотри экраны», «проверь макеты в Figma», «краевые сценарии», «когнитивная нагрузка», «что чинить первым».
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   family: journey-audit
   languages: "en, ru"
 ---

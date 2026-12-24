@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-24
+
+- Descriptions of four skills and four agents are quoted: `Russian: …` made their front matter invalid YAML, so strict parsers (Codex) could skip them.
+- CI parses the front matter of every skill and agent.
+
 ## 1.2.0 — 2026-12-24
 
 - Screens in the input (Figma, images, prototype): `screens.json` with links to Figma sections, frames and layers, and a report page `report/index.html` ready to publish as an artifact, set in Styrene (if installed, or embedded with `--font-dir`; Manrope otherwise), screens in phone and browser frames. Problems are outlined on screenshots, missing screens stand as placeholders, mismatches are marked separately.

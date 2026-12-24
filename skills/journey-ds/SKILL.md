@@ -3,7 +3,7 @@ name: journey-ds
 description: Component audit of mock-ups or live screens against a design system the user provides (Figma library, documentation, Storybook, code or tokens). The design system is the teacher for components only — right component, variant, states, detached layers, tokens — with the rule it is based on and the exact replacement; components missing from the system are reported as such, never invented. Part of the journey-audit family; usually run by the journey-ds-auditor agent when a design system is given. Call directly when the user asks "do these screens follow our design system", "which component should be here", "find detached or custom components". Russian — «проверь по дизайн-системе», «те ли компоненты», «сверь макеты с библиотекой».
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   family: journey-audit
 ---
 

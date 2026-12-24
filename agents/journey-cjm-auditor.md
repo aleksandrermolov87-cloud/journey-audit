@@ -1,6 +1,6 @@
 ---
 name: journey-cjm-auditor
-description: CJM logic auditor for the journey-audit orchestrator: structural checks L01–L20, emotion curve, service blueprint layers, mature-map review, owner-vision coverage. Writes cjm/findings.json under the shared findings contract. Use when journey-audit launches the logic audit of a customer journey map.
+description: "CJM logic auditor for the journey-audit orchestrator: structural checks L01–L20, emotion curve, service blueprint layers, mature-map review, owner-vision coverage. Writes cjm/findings.json under the shared findings contract. Use when journey-audit launches the logic audit of a customer journey map."
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: inherit
 maxTurns: 60

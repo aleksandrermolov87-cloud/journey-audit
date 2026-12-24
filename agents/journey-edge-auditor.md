@@ -1,6 +1,6 @@
 ---
 name: journey-edge-auditor
-description: Secondary and edge-case scenario auditor for the journey-audit orchestrator: 14 edge-case axes, flow checklists, synthetic personas (one subagent per persona), alternative and adjacent journeys. Writes edge/findings.json under the shared findings contract. Use when journey-audit launches the edge-case audit of a customer journey.
+description: "Secondary and edge-case scenario auditor for the journey-audit orchestrator: 14 edge-case axes, flow checklists, synthetic personas (one subagent per persona), alternative and adjacent journeys. Writes edge/findings.json under the shared findings contract. Use when journey-audit launches the edge-case audit of a customer journey."
 tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 model: inherit
 maxTurns: 80
