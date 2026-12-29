@@ -6,7 +6,7 @@ All auditors write findings in one format; otherwise the verdict cannot compare 
 
 ```json
 {
-  "family": "cjm | edge | load | ds",
+  "family": "cjm | edge | load | flow | ds",
   "journey": "journey.json",
   "mode": "full | quick",
   "methods": ["L01–L20", "emotion-curve", "health-review"],
@@ -43,7 +43,7 @@ All auditors write findings in one format; otherwise the verdict cannot compare 
 
 | Field | Required | Values |
 |---|---|---|
-| `id` | yes | `CJM-NN`, `EDGE-NN`, `LOAD-NN`, `DS-NN`, unique within the file |
+| `id` | yes | `CJM-NN`, `EDGE-NN`, `LOAD-NN`, `FLOW-NN`, `DS-NN`, unique within the file |
 | `family` | yes | Matches the file's family |
 | `check` | yes | Family check code: `L05`, `E11`, `P-p3`, `C-s7`, `H3`, `V2` |
 | `severity` | yes | `critical` — the journey fails the job or misleads; `high` — visible failure of experience; `medium` — a gap; `low` — map quality |
@@ -73,7 +73,7 @@ All auditors write findings in one format; otherwise the verdict cannot compare 
 
 Pick from the list, otherwise the verdict will not see that three families found one cause. The label names the cause, not the symptom: a refusal without a route is `boundary-without-alternative` for logic, edge cases and load alike.
 
-`boundary-without-alternative` · `goal-contradiction` · `value-failure` · `silent-mode-switch` · `hidden-without-explanation` · `unknown-wait` · `internal-language` · `no-return-path` · `missing-role` · `merged-steps` · `mobile-context` · `answer-overload` · `external-system-failure` · `dead-end-failure` · `map-vs-product-drift` · `no-evidence` · `no-emergency-path` · `data-error-without-fix` · `implementation-in-map` · `unrequested-scope` · `screen-vs-journey` (a mock-up contradicts the map or a neighbouring screen) · `component-mismatch` · `component-not-in-system`
+`boundary-without-alternative` · `goal-contradiction` · `value-failure` · `silent-mode-switch` · `hidden-without-explanation` · `unknown-wait` · `internal-language` · `no-return-path` · `missing-role` · `merged-steps` · `mobile-context` · `answer-overload` · `external-system-failure` · `dead-end-failure` · `map-vs-product-drift` · `no-evidence` · `no-emergency-path` · `data-error-without-fix` · `implementation-in-map` · `unrequested-scope` · `screen-vs-journey` (a mock-up contradicts the map or a neighbouring screen) · `extra-step` · `duplicate-screen` (two screens do one job) · `repeated-input` (asks for what is already done or known) · `stacked-layers` · `broken-transition` (an action leads elsewhere than it promises, or nowhere) · `component-mismatch` · `component-not-in-system`
 
 Add a new label only if none fits, and explain it in the report.
 
@@ -87,4 +87,4 @@ Contents of `report_md`: what was checked, findings table, family artefacts (cur
 
 No more than 5 lines: findings by severity, main finding, file paths, what was not checked.
 
-Validate your own file with `journey_check.py findings <work> --family <cjm|edge|load|ds>` so that other families' missing files do not get in the way.
+Validate your own file with `journey_check.py findings <work> --family <cjm|edge|load|flow|ds>` so that other families' missing files do not get in the way.

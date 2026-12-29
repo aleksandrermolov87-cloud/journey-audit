@@ -4,8 +4,8 @@
 
 [![test](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml/badge.svg)](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![skills](https://img.shields.io/badge/agent%20skills-6-5b4bd6)
-![agents](https://img.shields.io/badge/subagents-5-1f9d55)
+![skills](https://img.shields.io/badge/agent%20skills-7-5b4bd6)
+![agents](https://img.shields.io/badge/subagents-6-1f9d55)
 ![languages](https://img.shields.io/badge/lang-EN%20%7C%20RU-orange)
 
 > Русская версия: [README.ru.md](README.ru.md)
@@ -33,6 +33,7 @@ AI drafts journeys that look finished: every step succeeds, the user understands
 | **CJM logic** | Steps that contradict the brief, failures without a way out, emotions without causes, a map that drifts from the live product, owner-vision coverage | 20 structural checks, emotion curve, service-blueprint layers, mature-map review |
 | **Edge cases** | Interruption and return, wrong data, other roles, external failures, service boundaries, value not delivered, accessibility | 14 edge-case axes, flow checklists, synthetic personas (two-stage, unprimed), alternative and adjacent journeys |
 | **Cognitive load** | Steps that demand more decisions, memory and attention than the job needs; likely exit points | Load index with open weights, Keystroke-Level Model, fatigue, 3 persona profiles, Nielsen and Krug heuristics |
+| **Path across screens** — only when there are screens | Extra steps, duplicate screens, data asked twice, sheets over sheets, loops, buttons that lead elsewhere than they promise | Flow map of every action, inheritance table, checks F1–F8; path length counted by a script |
 | **Components** — only when you give a design system | Wrong component or variant, missing states, detached layers, components the system does not have | Five checks D1–D5; every finding names the rule and the replacement |
 | **Verdict** | What to fix first and what "fixed" means | Merge and conflict rules, P0–P2, goals with metrics, specs with Given/When/Then, TO BE journey, usability test plan |
 
@@ -48,7 +49,7 @@ Outputs, all in one work folder:
 
 ### Claude Code plugin
 
-Six skills + five agent types:
+Seven skills + six agent types:
 
 ```text
 /plugin marketplace add aleksandrermolov87-cloud/journey-audit
@@ -57,14 +58,14 @@ Six skills + five agent types:
 
 ### Codex plugin
 
-Six skills:
+Seven skills:
 
 ```bash
 codex plugin marketplace add aleksandrermolov87-cloud/journey-audit
 codex plugin add journey-audit@journey-audit
 ```
 
-Optional — the five agent types as Codex custom agents (without them the orchestrator spawns `default` subagents with the same briefs):
+Optional — the six agent types as Codex custom agents (without them the orchestrator spawns `default` subagents with the same briefs):
 
 ```bash
 mkdir -p ~/.codex/agents
@@ -81,7 +82,7 @@ Skills only, with the open skills CLI:
 npx skills add aleksandrermolov87-cloud/journey-audit
 ```
 
-Or manually — clone and copy the six skill folders into your agent's skills directory:
+Or manually — clone and copy the seven skill folders into your agent's skills directory:
 
 ```bash
 git clone https://github.com/aleksandrermolov87-cloud/journey-audit.git
@@ -122,7 +123,10 @@ Give a Figma link, images or a prototype, and the result is a page, published as
 - **problems** outlined on the screenshots;
 - **gaps** — placeholders where the journey needs a screen or state nobody drew;
 - **mismatches** — the screen contradicts the journey, a neighbouring screen or the design system;
+- **path length** — the main path as a chain of screens and actions, now and after the fixes;
 - a component table "in the mock-up → in the system" when you give a design system.
+
+**The audit must not make the path longer.** A list of gaps easily turns into a list of new screens. So after the verdict the flow auditor walks the path with all fixes and returns those that add screens, taps or layers without a reason. The order is fixed: remove, merge, a state of an existing screen, and only then a new screen. Confirmations of irreversible actions and consents stay.
 
 The design system is the teacher for components only: it does not judge the logic of the journey, and a component mismatch is P2 at most unless it blocks a step.
 
@@ -136,10 +140,11 @@ Figma screenshots need a Figma connector or MCP server in your agent. Without it
 | [`journey-cjm`](skills/journey-cjm/SKILL.md) | CJM logic family | Only the logic of the map |
 | [`journey-edge`](skills/journey-edge/SKILL.md) | Edge-case scenarios family | Only missed scenarios, personas |
 | [`journey-load`](skills/journey-load/SKILL.md) | Cognitive load family | Only load, AS IS vs TO BE |
+| [`journey-flow`](skills/journey-flow/SKILL.md) | Path across screens, guard on fixes | Only extra steps, duplicates and transitions |
 | [`journey-ds`](skills/journey-ds/SKILL.md) | Components against the design system | Only a component check |
 | [`journey-verdict`](skills/journey-verdict/SKILL.md) | Verdict, priorities, specs | Priorities and specs from existing findings |
 
-Agents: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-ds-auditor`, `journey-verdict` — Markdown definitions for Claude Code in [`agents/`](agents), TOML definitions for Codex in [`codex/agents/`](codex/agents). Both are thin wrappers over the shared briefs in [`skills/journey-audit/agents/`](skills/journey-audit/agents).
+Agents: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-flow-auditor`, `journey-ds-auditor`, `journey-verdict` — Markdown definitions for Claude Code in [`agents/`](agents), TOML definitions for Codex in [`codex/agents/`](codex/agents). Both are thin wrappers over the shared briefs in [`skills/journey-audit/agents/`](skills/journey-audit/agents).
 
 Every skill ships in English (`SKILL.md`, `references/`) and Russian (`SKILL.ru.md`, `references/ru/`). The agent answers in the user's language.
 

@@ -19,6 +19,7 @@ jobs:
         run: |
           python skills/journey-audit/scripts/journey_check.py screens examples/card-reissue-screens/audit
           python skills/journey-audit/scripts/journey_check.py findings examples/card-reissue-screens/audit
+          python skills/journey-audit/scripts/journey_check.py flow examples/card-reissue-screens/audit
           python skills/journey-audit/scripts/journey_check.py page examples/card-reissue-screens/audit --inline -o /tmp/page.html
       - name: Validate skill frontmatter
         run: |

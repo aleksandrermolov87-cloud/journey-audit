@@ -42,7 +42,7 @@ flowchart LR
     M --> R
 ```
 
-Pick one path from the [README](../README.md#install). The Claude Code plugin also registers the five agent types (in Codex, copy `codex/agents/*.toml` to `~/.codex/agents/`), so the auditors run as real parallel subagents. With the skills-only paths the orchestrator launches general-purpose subagents with the same briefs; without any subagents it runs the auditors one after another.
+Pick one path from the [README](../README.md#install). The Claude Code plugin also registers the six agent types (in Codex, copy `codex/agents/*.toml` to `~/.codex/agents/`), so the auditors run as real parallel subagents. With the skills-only paths the orchestrator launches general-purpose subagents with the same briefs; without any subagents it runs the auditors one after another.
 
 ## 3. Prepare the input
 
@@ -215,7 +215,7 @@ Read in this order: `journey-audit-<slug>.md` → `verdict/verdict.md` → the s
 | `hypothesis` | A claim about real users without data | Validate with people |
 | `unknown` | Not enough information | Get the information |
 
-With screens in the input, start from `report/index.html`: problems are outlined on the screenshots, missing screens stand as placeholders, every screen links to Figma. With a design system a fourth auditor, `journey-ds-auditor`, adds `ds/report.md` and the component table. Details: [screens.md](../skills/journey-audit/references/screens.md).
+With screens in the input, start from `report/index.html`: problems are outlined on the screenshots, missing screens stand as placeholders, every screen links to Figma. The "Path length" block shows the main path now and after the fixes: `journey-flow-auditor` follows the actions between screens, then checks that the verdict does not make the path longer. With a design system one more auditor, `journey-ds-auditor`, adds `ds/report.md` and the component table. Details: [screens.md](../skills/journey-audit/references/screens.md).
 
 ## 9. Running one family only
 
@@ -224,6 +224,7 @@ With screens in the input, start from `report/index.html`: problems are outlined
 | Logic of the map | "check only the logic of this CJM" | `journey-cjm` |
 | Missing scenarios | "what edge cases did we miss" | `journey-edge` |
 | Load | "where will users get tired" | `journey-load` |
+| Path across screens | "is this flow too long, are there duplicate screens" | `journey-flow` |
 | Components | "check the screens against our design system" | `journey-ds` |
 | Priorities from existing findings | "prioritize and write specs" | `journey-verdict` |
 
@@ -239,6 +240,7 @@ With screens in the input, start from `report/index.html`: problems are outlined
 | `curve journey.json -o curve.svg` | Emotion + load chart |
 | `findings <work>` | Validate the findings files |
 | `screens <work>` | Validate screens.json: links, screenshots, frame sizes, steps without a screen |
+| `flow <work>` | Path length, duplicates, repeats, layers; now against after the fixes |
 | `page <work>` | Build the screens report page; `--inline` — one file without network requests |
 | `merge <work>` | Starting clusters and scores for the verdict |
 | `render <work>` | Expand reports and verdict files into markdown |

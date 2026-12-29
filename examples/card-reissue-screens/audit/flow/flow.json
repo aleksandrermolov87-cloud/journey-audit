@@ -1,0 +1,172 @@
+{
+ "start": "home",
+ "goal": null,
+ "reaches_goal": false,
+ "known": [],
+ "screens": [
+  {
+   "id": "home",
+   "layer": "page",
+   "job": "overview",
+   "actions": [
+    {
+     "id": "open-card",
+     "label": "Плитка карты",
+     "to": "card",
+     "basis": "journey"
+    },
+    {
+     "id": "other",
+     "label": "Накопительный счёт, Переводы, Платежи",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "layer": "page",
+   "job": "manage-card",
+   "actions": [
+    {
+     "id": "block",
+     "label": "Заблокировать",
+     "to": "dialog",
+     "basis": "journey"
+    },
+    {
+     "id": "close-card",
+     "label": "Закрыть карту",
+     "to": "unknown",
+     "basis": "inferred"
+    },
+    {
+     "id": "other",
+     "label": "Остальные строки меню карты",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "dialog",
+   "layer": "sheet",
+   "over": "card",
+   "job": "choose-block-type",
+   "actions": [
+    {
+     "id": "forever",
+     "label": "Навсегда",
+     "to": "blocked",
+     "basis": "journey"
+    },
+    {
+     "id": "temporary",
+     "label": "Временно",
+     "to": "unknown",
+     "basis": "inferred"
+    },
+    {
+     "id": "cancel",
+     "label": "Отмена",
+     "to": "card",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "blocked",
+   "layer": "page",
+   "state_of": "card",
+   "job": "learn-block-result",
+   "actions": [
+    {
+     "id": "order-new",
+     "label": "Заказать новую карту",
+     "to": "address",
+     "basis": "journey"
+    },
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "home",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "layer": "page",
+   "job": "enter-delivery",
+   "actions": [
+    {
+     "id": "continue",
+     "label": "Продолжить",
+     "to": "confirm",
+     "basis": "journey",
+     "asks": [
+      "delivery-address",
+      "apartment",
+      "name-on-card"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "layer": "page",
+   "job": "confirm-order",
+   "actions": [
+    {
+     "id": "order",
+     "label": "Заказать",
+     "to": "after",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "layer": "page",
+   "state_of": "home",
+   "job": "overview",
+   "actions": [
+    {
+     "id": "other",
+     "label": "Накопительный счёт, Переводы, Платежи",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  }
+ ],
+ "path": [
+  {
+   "screen": "home",
+   "action": "open-card"
+  },
+  {
+   "screen": "card",
+   "action": "block"
+  },
+  {
+   "screen": "dialog",
+   "action": "forever"
+  },
+  {
+   "screen": "blocked",
+   "action": "order-new"
+  },
+  {
+   "screen": "address",
+   "action": "continue"
+  },
+  {
+   "screen": "confirm",
+   "action": "order"
+  },
+  {
+   "screen": "after"
+  }
+ ]
+}

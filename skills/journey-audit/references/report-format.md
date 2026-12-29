@@ -12,6 +12,7 @@ Language: the user's. Register: facts, numbers, consequences, no evaluative adje
   cjm/     findings.json · report.md · emotion-curve.svg
   edge/    findings.json · report.md · branches.json · personas.json
   load/    findings.json · report.md · journey.load.json · load-overrides.json · load-*.json · load-curve.svg
+  flow/    findings.json · report.md · flow.json (path as drawn) · after.json (path with the fixes) (only with screens)
   ds/      findings.json · report.md · img/ (only with a design system)
   verdict/ verdict.json · verdict.md · backlog.json · merged.json · specs/G-NN.md
   report/  index.html · img/  report page for the artifact (only with screens)

@@ -1,0 +1,467 @@
+{
+ "start": "home",
+ "goal": "after",
+ "reaches_goal": true,
+ "known": [],
+ "screens": [
+  {
+   "id": "home",
+   "layer": "page",
+   "job": "overview",
+   "actions": [
+    {
+     "id": "block",
+     "label": "Заблокировать (кнопка на плитке карты)",
+     "to": "waiting",
+     "basis": "journey"
+    },
+    {
+     "id": "open-card",
+     "label": "Плитка карты вне кнопки",
+     "to": "card",
+     "basis": "journey"
+    },
+    {
+     "id": "other",
+     "label": "Накопительный счёт, Переводы, Платежи",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "layer": "page",
+   "job": "manage-card",
+   "actions": [
+    {
+     "id": "block",
+     "label": "Заблокировать (первая строка)",
+     "to": "dialog",
+     "basis": "journey"
+    },
+    {
+     "id": "close-card",
+     "label": "Закрыть карту",
+     "to": "unknown",
+     "basis": "inferred"
+    },
+    {
+     "id": "other",
+     "label": "Остальные строки меню карты",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "dialog",
+   "layer": "sheet",
+   "job": "choose-block-type",
+   "over": "card",
+   "actions": [
+    {
+     "id": "forever",
+     "label": "Навсегда",
+     "to": "confirm-forever",
+     "basis": "journey"
+    },
+    {
+     "id": "temporary",
+     "label": "Временно",
+     "to": "waiting",
+     "basis": "journey"
+    },
+    {
+     "id": "cancel",
+     "label": "Отмена",
+     "to": "card",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "waiting",
+   "layer": "page",
+   "job": "wait-block",
+   "title": "Блокируем карту",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "temp-done",
+     "label": "Банк заблокировал карту",
+     "to": "blocked-temp",
+     "basis": "journey",
+     "taps": 0
+    },
+    {
+     "id": "failed",
+     "label": "Банк отказал",
+     "to": "block-failed",
+     "basis": "journey",
+     "taps": 0
+    },
+    {
+     "id": "call",
+     "label": "Позвонить в банк",
+     "to": "exit",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "waiting-forever",
+   "layer": "page",
+   "job": "wait-block",
+   "title": "Блокируем карту навсегда",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "forever-done",
+     "label": "Банк заблокировал карту навсегда",
+     "to": "blocked",
+     "basis": "journey",
+     "taps": 0
+    },
+    {
+     "id": "failed",
+     "label": "Банк отказал",
+     "to": "block-failed",
+     "basis": "journey",
+     "taps": 0
+    },
+    {
+     "id": "call",
+     "label": "Позвонить в банк",
+     "to": "exit",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "block-failed",
+   "layer": "page",
+   "job": "recover-block",
+   "title": "Не удалось заблокировать",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "retry",
+     "label": "Повторить",
+     "to": "waiting",
+     "basis": "journey"
+    },
+    {
+     "id": "call",
+     "label": "Заблокировать по телефону",
+     "to": "exit",
+     "basis": "journey"
+    },
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "home",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "blocked-temp",
+   "layer": "page",
+   "job": "decide-found-or-not",
+   "title": "Карта заблокирована, блокировку можно снять",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "not-found",
+     "label": "Не нашлась — заказать новую",
+     "to": "confirm-forever",
+     "basis": "journey"
+    },
+    {
+     "id": "found",
+     "label": "Карта нашлась — разблокировать",
+     "to": "card",
+     "basis": "journey"
+    },
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "home-temp",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "confirm-forever",
+   "layer": "sheet",
+   "job": "confirm-permanent-block",
+   "title": "Подтверждение блокировки навсегда",
+   "state_of": "dialog",
+   "over": "blocked-temp",
+   "actions": [
+    {
+     "id": "confirm",
+     "label": "Заблокировать навсегда",
+     "to": "waiting-forever",
+     "basis": "journey"
+    },
+    {
+     "id": "cancel",
+     "label": "Отмена",
+     "to": "blocked-temp",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "blocked",
+   "layer": "page",
+   "job": "learn-block-result",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "pay",
+     "label": "Платить телефоном",
+     "to": "wallet",
+     "basis": "journey"
+    },
+    {
+     "id": "order-new",
+     "label": "Заказать новую карту",
+     "to": "address",
+     "basis": "journey"
+    },
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "home-blocked",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "wallet",
+   "layer": "dialog",
+   "job": "add-virtual-card",
+   "over": "blocked",
+   "title": "Системное окно: добавить карту в телефон",
+   "why_new": "Это окно телефона, а не экран банка: заменить его состоянием своего экрана нельзя.",
+   "actions": [
+    {
+     "id": "add",
+     "label": "Принять условия и добавить карту",
+     "to": "address",
+     "basis": "inferred",
+     "taps": 2
+    },
+    {
+     "id": "add-from-menu",
+     "label": "Принять условия и добавить карту",
+     "to": "blocked-ready",
+     "basis": "inferred",
+     "taps": 2
+    },
+    {
+     "id": "cancel",
+     "label": "Закрыть без добавления",
+     "to": "blocked",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "blocked-ready",
+   "layer": "page",
+   "job": "learn-block-result",
+   "title": "Карта заблокирована, виртуальная карта готова",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "order-new",
+     "label": "Заказать новую карту",
+     "to": "address",
+     "basis": "journey"
+    },
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "home-blocked",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "home-blocked",
+   "layer": "page",
+   "job": "overview",
+   "title": "Главная: карта заблокирована, новая не заказана",
+   "state_of": "home",
+   "actions": [
+    {
+     "id": "order-new",
+     "label": "Заказать новую карту",
+     "to": "address",
+     "basis": "journey"
+    },
+    {
+     "id": "open-card",
+     "label": "Плитка заблокированной карты",
+     "to": "blocked",
+     "basis": "journey"
+    },
+    {
+     "id": "not-me",
+     "label": "Это не я (у операций)",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "home-temp",
+   "layer": "page",
+   "job": "overview",
+   "title": "Главная: карта заблокирована, блокировку можно снять",
+   "state_of": "home",
+   "actions": [
+    {
+     "id": "found",
+     "label": "Разблокировать",
+     "to": "home",
+     "basis": "journey"
+    },
+    {
+     "id": "order-new",
+     "label": "Не нашлась — заказать новую",
+     "to": "confirm-forever",
+     "basis": "journey"
+    },
+    {
+     "id": "open-card",
+     "label": "Плитка заблокированной карты",
+     "to": "blocked-temp",
+     "basis": "journey"
+    },
+    {
+     "id": "not-me",
+     "label": "Это не я (у операций)",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "layer": "page",
+   "job": "enter-delivery",
+   "actions": [
+    {
+     "id": "order",
+     "label": "Заказать за 300 ₽",
+     "to": "after",
+     "basis": "journey",
+     "asks": [
+      "delivery-address",
+      "apartment",
+      "name-on-card"
+     ]
+    },
+    {
+     "id": "back",
+     "label": "Назад",
+     "to": "blocked-ready",
+     "basis": "journey"
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "layer": "page",
+   "job": "overview",
+   "state_of": "home",
+   "actions": [
+    {
+     "id": "open-order",
+     "label": "Плитка карты: заказ принят",
+     "to": "order-details",
+     "basis": "journey"
+    },
+    {
+     "id": "other",
+     "label": "Накопительный счёт, Переводы, Платежи",
+     "to": "unknown",
+     "basis": "inferred"
+    },
+    {
+     "id": "not-me",
+     "label": "Это не я (у операций)",
+     "to": "unknown",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "order-details",
+   "layer": "page",
+   "job": "see-order",
+   "title": "Экран карты с данными заказа",
+   "state_of": "card",
+   "actions": [
+    {
+     "id": "go-home",
+     "label": "На главную",
+     "to": "after",
+     "basis": "journey"
+    }
+   ]
+  }
+ ],
+ "path": [
+  {
+   "screen": "home",
+   "action": "block"
+  },
+  {
+   "screen": "waiting",
+   "action": "temp-done"
+  },
+  {
+   "screen": "blocked-temp",
+   "action": "not-found"
+  },
+  {
+   "screen": "confirm-forever",
+   "action": "confirm"
+  },
+  {
+   "screen": "waiting-forever",
+   "action": "forever-done"
+  },
+  {
+   "screen": "blocked",
+   "action": "pay"
+  },
+  {
+   "screen": "wallet",
+   "action": "add"
+  },
+  {
+   "screen": "address",
+   "action": "order"
+  },
+  {
+   "screen": "after"
+  }
+ ],
+ "removed": [
+  {
+   "screen": "confirm",
+   "goal": "G-07",
+   "lost": "Отдельная пауза перед оплатой. Цена, дата и все поля остаются рядом с кнопкой «Заказать за 300 ₽»."
+  }
+ ],
+ "longer_because": "Добавилась оплата телефоном: одно касание в приложении и не меньше двух в системном окне телефона, без неё сегодня платить нечем. Остальной путь стал короче: карта блокируется прямо с главной, а отдельного экрана проверки заказа больше нет.",
+ "status": "pass",
+ "returns": []
+}

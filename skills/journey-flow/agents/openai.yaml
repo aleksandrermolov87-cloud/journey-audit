@@ -1,0 +1,4 @@
+interface:
+  display_name: "Journey Flow"
+  short_description: "Keep the path across screens short"
+  default_prompt: "Does this flow have extra steps, duplicate screens or data asked twice?"

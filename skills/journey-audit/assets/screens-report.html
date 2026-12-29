@@ -95,6 +95,21 @@ article.wide .open{justify-self:start}
 .crop{position:relative;overflow:hidden;width:100%;border:1px solid var(--rule);border-radius:10px;margin-block:4px}
 .crop img{position:absolute;max-width:none;height:auto}
 .loose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 44px;margin-top:22px}
+/* path length: screens in boxes, the user's action on every arrow */
+.route{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px 40px;border-top:1px solid var(--rule);padding-block:24px}
+.len{display:grid;gap:10px;align-content:start}
+.len p{display:flex;align-items:baseline;gap:10px;font-size:15px;color:var(--ink2)}
+.len b{font-size:42px;line-height:1;letter-spacing:-.02em;color:var(--ink);min-width:28px}
+.route ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:34px 0;align-items:stretch}
+.route li{display:grid;grid-template-columns:168px auto;hyphens:auto;grid-auto-rows:min-content;align-content:center;align-items:center;column-gap:0;position:relative}
+.route li>b{grid-column:1;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.25}
+.route li.bad>b{border:2px solid #d3281c}
+.route em{grid-column:1;font-style:normal;font-size:13px;line-height:1.3;color:var(--mute);padding:4px 2px 0}
+.route .bad em{color:var(--accent-ink)}
+.go{grid-column:2;grid-row:1;width:136px;padding:0 12px 5px 8px;font-size:13px;line-height:1.25;text-align:center;color:var(--ink2);position:relative;border-bottom:1.5px solid var(--axis);align-self:center;translate:0 -50%}
+.go::after{content:"";position:absolute;right:-1px;bottom:-5px;border:4px solid transparent;border-left:7px solid var(--axis);border-right:0}
+.go i{display:block;color:var(--mute)}
+.notes{margin:0;padding:18px 0 0 18px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink2);max-width:76ch}.notes li{margin-bottom:8px}.notes li::marker{color:var(--accent)}
 /* before and after: mock-up on the left, system on the right */
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;border-top:1px solid var(--rule);padding-block:24px}
 .cmp>div>.mute:first-child{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px}
@@ -110,7 +125,7 @@ article.wide .open{justify-self:start}
 summary{font-weight:700;font-size:19px;cursor:pointer}
 [hidden]{display:none!important}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:18px}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp>:last-child{grid-column:1/-1}}
-@media(max-width:640px){article{grid-template-columns:minmax(0,1fr);gap:24px}article>.phone{max-width:300px;margin-inline:auto}.lead{display:none}.box{padding:12px}.strip .w{gap:40px}}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr);gap:24px}article>.phone{max-width:300px;margin-inline:auto}.lead{display:none}.box{padding:12px}.route{grid-template-columns:minmax(0,1fr)}.route ol{display:grid;gap:0}.route li{grid-template-columns:minmax(0,1fr)}.len p.mute{font-size:14px}.go{grid-column:1;grid-row:auto;width:auto;translate:none;border:0;border-left:1.5px solid var(--axis);margin-left:22px;padding:10px 0 14px 14px;text-align:left}.go::after{right:auto;left:-5px;bottom:0;border:4px solid transparent;border-top:7px solid var(--axis);border-bottom:0}.strip .w{gap:40px}}
 </style></head><body>
 <header><div class="w"><p class="mute">{{KICKER}}</p>
 <div class="top"><div><h1>{{H1}}</h1><p>{{LEAD}}</p></div><div class="nums">{{NUMS}}</div></div></div>

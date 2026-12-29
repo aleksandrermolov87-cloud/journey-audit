@@ -4,8 +4,8 @@
 
 [![test](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml/badge.svg)](https://github.com/aleksandrermolov87-cloud/journey-audit/actions/workflows/test.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![skills](https://img.shields.io/badge/agent%20skills-6-5b4bd6)
-![agents](https://img.shields.io/badge/subagents-5-1f9d55)
+![skills](https://img.shields.io/badge/agent%20skills-7-5b4bd6)
+![agents](https://img.shields.io/badge/subagents-6-1f9d55)
 ![languages](https://img.shields.io/badge/lang-EN%20%7C%20RU-orange)
 
 > English version: [README.md](README.md)
@@ -33,6 +33,7 @@
 | **Логика CJM** | Этапы, противоречащие брифу; сбои без выхода; эмоции без причин; расхождение карты с работающим продуктом; сверка с видением владельца | 20 структурных проверок, кривая эмоций, слои сервисного блюпринта, ревью зрелой карты |
 | **Краевые сценарии** | Прерывание и возврат, ошибки в данных, другие роли, сбои внешних систем, границы сервиса, недоставленная ценность, доступность | 14 осей краевых случаев, чек-листы флоу, синтетические персоны (в два этапа, без подсказки маршрута), альтернативные и смежные пути |
 | **Когнитивная нагрузка** | Шаги, требующие больше решений, памяти и внимания, чем нужно для задачи; вероятные точки ухода | Индекс нагрузки с открытыми весами, модель KLM, усталость, 3 профиля персоны, эвристики Нильсена и Круга |
+| **Путь между экранами** — только если есть экраны | Лишние шаги, дубли экранов, повторный ввод, шторки поверх шторок, петли, кнопки, которые ведут не туда, куда обещают | Карта всех действий, таблица наследования, проверки F1–F8; длину пути считает скрипт |
 | **Компоненты** — только если дали дизайн-систему | Не тот компонент или вариант, нехватка состояний, отвязанные слои, компоненты, которых в системе нет | Пять проверок D1–D5; в каждой находке правило и замена |
 | **Вердикт** | Что чинить первым и что считать исправлением | Правила склейки и конфликтов, P0–P2, цели с метриками, спеки с Дано/Когда/Тогда, путь TO BE, план юзабилити-теста |
 
@@ -48,7 +49,7 @@
 
 ### Плагин для Claude Code
 
-Шесть скиллов и пять типов агентов:
+Семь скиллов и шесть типов агентов:
 
 ```text
 /plugin marketplace add aleksandrermolov87-cloud/journey-audit
@@ -57,14 +58,14 @@
 
 ### Плагин для Codex
 
-Шесть скиллов:
+Семь скиллов:
 
 ```bash
 codex plugin marketplace add aleksandrermolov87-cloud/journey-audit
 codex plugin add journey-audit@journey-audit
 ```
 
-По желанию — пять типов агентов как кастомные агенты Codex (без них оркестратор запускает субагентов `default` с теми же брифами):
+По желанию — шесть типов агентов как кастомные агенты Codex (без них оркестратор запускает субагентов `default` с теми же брифами):
 
 ```bash
 mkdir -p ~/.codex/agents
@@ -81,7 +82,7 @@ cp ~/.codex/plugins/cache/journey-audit/journey-audit/*/codex/agents/*.toml ~/.c
 npx skills add aleksandrermolov87-cloud/journey-audit
 ```
 
-Или вручную — клонировать и скопировать шесть папок скиллов в папку скиллов вашего агента:
+Или вручную — клонировать и скопировать семь папок скиллов в папку скиллов вашего агента:
 
 ```bash
 git clone https://github.com/aleksandrermolov87-cloud/journey-audit.git
@@ -118,7 +119,10 @@ cp -r journey-audit/skills/* ~/.claude/skills/
 - **проблемы** обведены на скриншотах;
 - **пробелы** — заглушки там, где пути нужен экран или состояние, а их никто не нарисовал;
 - **несоответствия** — экран противоречит пути, соседнему экрану или дизайн-системе;
+- **длина пути** — основной путь цепочкой экранов и действий, сейчас и после исправлений;
 - таблица компонентов «в макете → в системе», если дали дизайн-систему.
+
+**Аудит не должен удлинять путь.** Список пробелов легко превращается в список новых экранов. Поэтому после вердикта аудитор пути проходит путь со всеми исправлениями и возвращает те, что без причины добавляют экраны, касания или слои. Порядок такой: убрать, объединить, сделать состоянием существующего экрана и только потом — новый экран. Подтверждения необратимых действий и согласия остаются.
 
 Дизайн-система — учитель только по компонентам: логику пути она не судит, а расхождение по компоненту не выше P2, если не мешает пройти шаг.
 
@@ -132,10 +136,11 @@ cp -r journey-audit/skills/* ~/.claude/skills/
 | [`journey-cjm`](skills/journey-cjm/SKILL.ru.md) | Семейство логики CJM | Только логика карты |
 | [`journey-edge`](skills/journey-edge/SKILL.ru.md) | Семейство краевых сценариев | Только упущенные сценарии, персоны |
 | [`journey-load`](skills/journey-load/SKILL.ru.md) | Семейство когнитивной нагрузки | Только нагрузка, AS IS против TO BE |
+| [`journey-flow`](skills/journey-flow/SKILL.ru.md) | Путь между экранами, защита от усложнения | Только лишние шаги, дубли и переходы |
 | [`journey-ds`](skills/journey-ds/SKILL.ru.md) | Компоненты по дизайн-системе | Только проверка компонентов |
 | [`journey-verdict`](skills/journey-verdict/SKILL.ru.md) | Вердикт, приоритеты, спеки | Приоритеты и спеки по готовым находкам |
 
-Агенты: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-ds-auditor`, `journey-verdict` — Markdown-определения для Claude Code в [`agents/`](agents), TOML-определения для Codex в [`codex/agents/`](codex/agents). И те и другие — тонкие обёртки над общими брифами в [`skills/journey-audit/agents/`](skills/journey-audit/agents).
+Агенты: `journey-cjm-auditor`, `journey-edge-auditor`, `journey-load-auditor`, `journey-flow-auditor`, `journey-ds-auditor`, `journey-verdict` — Markdown-определения для Claude Code в [`agents/`](agents), TOML-определения для Codex в [`codex/agents/`](codex/agents). И те и другие — тонкие обёртки над общими брифами в [`skills/journey-audit/agents/`](skills/journey-audit/agents).
 
 Каждый скилл есть на английском (`SKILL.md`, `references/`) и на русском (`SKILL.ru.md`, `references/ru/`). Агент отвечает на языке пользователя.
 

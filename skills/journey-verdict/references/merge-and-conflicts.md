@@ -28,6 +28,8 @@ The `merge` script clusters only by identical `root_cause` with a shared step an
 | Edge: "add a branch / warning"; load: "the step is already overloaded" | The branch is needed, but not on the main screen: progressive disclosure, a separate state, shown only on condition |
 | Logic: "the map drifts from the live product" | First decide what is true: the map (plan) or the product (fact). Without it there is nothing to spec. Goes to "Owner decisions" as a P0 blocker |
 | Synthetic personas vs provided evidence | Provided evidence (code, product, data) wins. A persona shows that a person may not notice what works; that is a goal about visibility, not existence |
+| Flow: "remove or merge the screen"; logic or edge: "a screen or state is missing here" | The job must be done, the screen need not exist: put the missing part into a neighbouring screen or its state. A new screen needs a reason in `resolve.why` |
+| Flow: "merge two screens"; load: "the step is already overloaded" | Compare the decisions, not the screens. Two decisions on one screen only if the user makes them together; otherwise both screens stay and the taps between them go |
 | Design system: "use this component"; logic, edge or load: "this component does not solve the step" | The journey wins. The design system decides which component is used for a solution, not whether the solution works. The gap in the system goes to "Owner decisions" |
 | Families set different severities | Take the lead finding's severity, but show in the table who set what |
 

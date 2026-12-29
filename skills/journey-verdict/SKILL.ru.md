@@ -6,7 +6,7 @@
 
 ## Вход
 
-`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json`, `<work>/ds/findings.json`, если есть (и их `report.md` для контекста), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json` и `<work>/screens.json`, если есть.
+`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json`, `<work>/flow/findings.json` и `<work>/ds/findings.json`, если есть (и их `report.md` для контекста), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json` и `<work>/screens.json`, если есть.
 
 Проверь вход: `python3 <Script> findings <work> --lang ru`. Если семейства нет или его файл не проходит контракт, работай с остальными и напиши в вердикте, какой оси не хватает.
 
@@ -49,6 +49,7 @@ python3 <Script> merge <work> > <work>/verdict/merged.json
 
 ## Границы
 
+- Исправление не удлиняет путь: если есть экраны, у каждого пробела есть решение в `resolve`, а новый экран — крайний случай.
 - Не принимай за владельца решения о границах сервиса, юридических, медицинских и финансовых рамках. Формулируй варианты и выноси в «Решения владельца». Пример: «обещать дату доставки» может требовать обязательств логистики — это не правка интерфейса.
 - Цель без метрики — не цель. Если метрику сейчас не измерить, напиши, что для этого нужно.
 - Не повышай уверенность при сведении: три синтетических подтверждения — всё ещё гипотеза, просто с большим весом.

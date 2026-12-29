@@ -6,10 +6,11 @@ Commands:
   load     journey.json            cognitive load model: index, KLM time, fatigue, exit risk
   vision   journey.json            draft owner-vision coverage table
   curve    journey.json -o x.svg   emotion and load curve
-  findings <work>                  validate cjm/edge/load/ds findings.json against the contract
+  findings <work>                  validate every <family>/findings.json against the contract
   merge    <work>                  cluster findings and compute starting scores for the verdict
   render   <work>                  expand report_md / verdict files into markdown files
   screens  <work>                  validate screens.json: links, screenshots, frame sizes, steps without a screen
+  flow     <work>                  path length, duplicates, stacked layers, repeats; with flow/after.json, the guard on fixes
   page     <work> [--inline]       build the screens report page: report/index.html + report/img/, or one file
 
 Options: --lang en|ru (output language), --json, --persona-tech, --persona-patience, --family, --inline.
@@ -24,6 +25,7 @@ import os
 import re
 import sys
 
+import journey_flow as jf
 import journey_page as jp
 
 # ---------------------------------------------------------------- vocabulary
@@ -31,8 +33,8 @@ import journey_page as jp
 SEVERITIES = ("critical", "high", "medium", "low")
 EVIDENCE = ("provided", "absent", "synthetic", "interpretation", "hypothesis", "unknown")
 CONFIDENCE = ("high", "med", "low")
-FAMILIES = ("cjm", "edge", "load", "ds")  # ds is optional: it runs only when a design system is given
-PREFIX = {"cjm": "CJM-", "edge": "EDGE-", "load": "LOAD-", "ds": "DS-"}
+FAMILIES = ("cjm", "edge", "load", "flow", "ds")  # flow runs when there are screens, ds when a design system is given
+PREFIX = {"cjm": "CJM-", "edge": "EDGE-", "load": "LOAD-", "flow": "FLOW-", "ds": "DS-"}
 REQUIRED = ("id", "family", "check", "severity", "steps", "title", "evidence_class", "confidence")
 
 # Accept Russian legacy values in input so hand-written files in either language work.
@@ -530,6 +532,8 @@ def cmd_findings(work, only=None):
             continue
         if fam == "ds" and not only and fam not in files and not (screens or {}).get("design_system"):
             continue
+        if fam == "flow" and not only and fam not in files and screens is None:
+            continue
         if fam not in files:
             errors.append(f"{fam}: missing {fam}/findings.json")
             continue
@@ -537,6 +541,8 @@ def cmd_findings(work, only=None):
         if not isinstance(items, list):
             errors.append(f"{fam}: no findings array")
             continue
+        if fam == "flow":
+            errors += [f"flow: {x}" for x in flow_report(work)["errors"]]
         seen = set()
         stats[fam] = {k: 0 for k in SEVERITIES}
         for i, f in enumerate(items):
@@ -677,6 +683,35 @@ def cmd_screens(work):
     print(t("contract_ok"))
 
 
+def read_backlog(work):
+    path = os.path.join(work, "verdict", "backlog.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def flow_report(work):
+    gaps = {f.get("id") for doc in read_findings(work).values() for f in doc.get("findings") or [] if f.get("kind") == "gap"}
+    return jf.report(work, jp.load_screens(work) or {}, read_backlog(work), gaps)
+
+
+def cmd_flow(work, as_json=False):
+    rep = flow_report(work)
+    if as_json:
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+    else:
+        for name in ("now", "after"):
+            if rep[name]:
+                print(name + ": " + " · ".join(f"{k} {json.dumps(v, ensure_ascii=False)}" for k, v in rep[name].items()))
+        for title, items in (("errors", rep["errors"]), ("return to the verdict", rep["guard"] or [])):
+            if items:
+                print(title + ":\n  - " + "\n  - ".join(items))
+        if rep["guard"] == []:
+            print("guard: pass")
+    sys.exit(1 if rep["errors"] or rep["guard"] else 0)
+
+
 def cmd_page(work, inline=False, out=None, font_dir=None):
     man = jp.load_screens(work)
     if man is None:
@@ -687,16 +722,18 @@ def cmd_page(work, inline=False, out=None, font_dir=None):
     files = read_findings(work)
     if not files:
         sys.exit("page: no findings yet")
-    backlog, path = {}, os.path.join(work, "verdict", "backlog.json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            backlog = json.load(f)
+    backlog = read_backlog(work)
     clusters = build_clusters(work)["clusters"]
     for doc in files.values():
         for f in doc.get("findings") or []:
             f["severity"] = norm_sev(f.get("severity"))
+    rep, flow = flow_report(work), None
+    if rep["now"]:
+        flow = {"now": jf.load_flow(work), "after": jf.load_flow(work, "after"), "report": rep}
+    if rep["guard"] or (rep["errors"] and jf.load_flow(work)):
+        print("  ! flow: the path after fixes is not shown, run `flow` for the reasons")
     out, size, images = jp.write_page(work, man, load_journey(os.path.join(work, "journey.json")), files, clusters,
-                                      backlog, LANG, inline, out, font_dir)
+                                      backlog, LANG, inline, out, font_dir, flow)
     print(f"page: {out} ({size // 1024} KB, images: {len(images)})")
     for x in images:
         print("  " + x)
@@ -732,8 +769,8 @@ def cmd_render(work):
 def main():
     global LANG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "load", "vision", "curve", "findings", "merge", "render", "screens", "page"])
-    ap.add_argument("target", help="journey.json; for findings, merge, render, screens and page: the work folder")
+    ap.add_argument("command", choices=["check", "load", "vision", "curve", "findings", "merge", "render", "screens", "flow", "page"])
+    ap.add_argument("target", help="journey.json; for findings, merge, render, screens, flow and page: the work folder")
     ap.add_argument("--lang", choices=["en", "ru"], default=os.environ.get("JOURNEY_AUDIT_LANG", "en"))
     ap.add_argument("--persona-tech", choices=["low", "mid", "high"])
     ap.add_argument("--persona-patience", choices=["low", "mid", "high"])
@@ -752,6 +789,8 @@ def main():
         return cmd_render(a.target)
     if a.command == "screens":
         return cmd_screens(a.target)
+    if a.command == "flow":
+        return cmd_flow(a.target, a.json)
     if a.command == "page":
         return cmd_page(a.target, a.inline, a.out, a.font_dir)
     data = load_journey(a.target)

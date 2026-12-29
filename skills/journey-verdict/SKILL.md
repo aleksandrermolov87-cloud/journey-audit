@@ -3,7 +3,7 @@ name: journey-verdict
 description: "Final verdict for a customer journey audit — merges findings of the CJM logic, edge-case and cognitive load families, resolves conflicts between them, decides a verdict (ready / ready with conditions / rework / redesign), sets priorities P0–P2 and goals with metrics, writes fix specs (TO BE fragment, states, UI copy, Given/When/Then acceptance criteria, analytics events, test cases), a full TO BE journey and a usability validation plan. Part of the journey-audit family; usually run by the journey-verdict agent. Call directly when findings already exist and the user asks \"what should we fix first\", \"prioritize\", \"write specs\", \"build a backlog from the CJM audit\". Russian: «что чинить первым», «приоритеты и спеки»."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   family: journey-audit
 ---
 
@@ -15,7 +15,7 @@ The family's question: **what to fix, in what order, what counts as fixed, and h
 
 ## Input
 
-`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json`, `<work>/ds/findings.json` if present (their `report.md` for context), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json` and `<work>/screens.json` if present.
+`<work>/cjm/findings.json`, `<work>/edge/findings.json`, `<work>/load/findings.json`, `<work>/flow/findings.json` and `<work>/ds/findings.json` if present (their `report.md` for context), `<work>/journey.json`, `<work>/frame.md`, `<work>/edge/branches.json` and `<work>/screens.json` if present.
 
 Validate input: `python3 <Script> findings <work>`. If a family is missing or invalid, work with the rest and state in the verdict which axis is missing.
 
@@ -59,5 +59,6 @@ When run by the orchestrator, markdown files go as strings into `<work>/verdict/
 ## Boundaries
 
 - Do not decide service boundaries, legal, medical or financial frames for the owner. Phrase options and put them under "Owner decisions". Example: "promise a delivery date" may need a logistics commitment; it is not a UI change.
+- A fix must not lengthen the path: with screens every gap gets a decision in `resolve`, and a new screen is the last resort.
 - A goal without a metric is not a goal. If the metric cannot be measured today, say what is needed to measure it.
 - Never raise confidence while merging: three synthetic confirmations are still a hypothesis, only with more weight.

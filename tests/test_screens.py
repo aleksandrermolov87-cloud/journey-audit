@@ -63,6 +63,14 @@ class ScreensCase(unittest.TestCase):
         self.ds = dict(BASE, id="DS-01", family="ds", check="D2", steps=["s2"], title="Wrong button", kind="mismatch",
                        screens=[{"id": "pay", "box": [0, 150, 100, 40]}],
                        component={"name": "Pay", "status": "wrong-variant", "in_design": "Primary", "in_system": "Danger"})
+        self.flow_finding = dict(BASE, id="FLOW-01", family="flow", check="F1", steps=["s1"], title="Extra step",
+                                 kind="problem", screens=[{"id": "home"}])
+        self.dump("flow/flow.json", {
+            "start": "home", "goal": "pay", "reaches_goal": True,
+            "screens": [{"id": "home", "layer": "page", "job": "a", "actions": [
+                {"id": "open", "label": "Open", "to": "pay", "basis": "journey"}]},
+                        {"id": "pay", "layer": "page", "job": "b", "actions": []}],
+            "path": [{"screen": "home", "action": "open"}, {"screen": "pay"}]})
         self.save()
 
     def dump(self, rel, data):
@@ -74,6 +82,7 @@ class ScreensCase(unittest.TestCase):
     def save(self):
         for fam in ("cjm", "edge", "load", "ds"):
             self.dump(fam + "/findings.json", {"family": fam, "findings": [getattr(self, fam)]})
+        self.dump("flow/findings.json", {"family": "flow", "findings": [self.flow_finding]})
 
     def page(self, *args):
         res = run("page", self.work, *args)
@@ -208,7 +217,7 @@ class PageTests(ScreensCase):
         self.dump("verdict/backlog.json", {"verdict": "Rework", "verdict_reason": "r", "headline": "Main point", "goals": [
             {"id": "G-01", "priority": "P0", "findings": ["CJM-01", "LOAD-01"]}], "keep": ["Confirmation"]})
         text = self.page()
-        self.assertEqual(len(re.findall(r'id="f-\d+"', text)), 3)
+        self.assertEqual(len(re.findall(r'id="f-\d+"', text)), 4)
         self.assertIn("CJM-01 · LOAD-01", text)
         self.assertIn("<h1>Main point</h1>", text)
         self.assertIn("<b class=\"p0\">P0</b> Mismatch", text)

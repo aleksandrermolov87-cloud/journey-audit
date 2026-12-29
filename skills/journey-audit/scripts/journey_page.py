@@ -13,6 +13,8 @@ import shutil
 import struct
 from urllib.parse import urlsplit
 
+import journey_flow as jf
+
 KINDS = ("problem", "gap", "mismatch")
 DS_STATUS = ("wrong-component", "wrong-variant", "missing-state", "detached", "token", "not-in-system")
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
@@ -39,6 +41,16 @@ L = {
         "in_design": "In the mock-up", "in_system": "In the system", "not_in_system": "No such component",
         "not_in_system_note": "Nothing to compare with. This is not a mock-up error: the design system owner decides whether to add it.",
         "keep": "Keep", "owner": "Owner decides", "not_checked": "Not checked", "missing": "Not drawn: “{x}”",
+        "path": "Path length", "path_now": "Now", "path_after": "After fixes", "n_screens": ("screen", "screens"), "n_actions": ("tap or field", "taps and fields"),
+        "n_states": ("more state of these screens", "more states of these screens"),
+        "path_scope": "Main path, as drawn and with all fixes. Errors and side branches are not counted.",
+        "path_scope_now": "Main path as drawn. Errors and side branches are not counted.",
+        "no_goal": "The drawn path stops before the user's job is done.", "longer": "Why it is longer:",
+        "removed": "Removed: “{x}”. What is lost:", "t_dup": "does the same as “{x}”", "t_repeat": "asks again", "t_stack": "layer over a layer",
+        "t_back": "seen before", "t_new": "new", "t_state": "state", "t_auto": "by itself", "t_unknown": "not known where it leads",
+        "guess": "Transitions read from button labels, not from a prototype or the map: {n}.",
+        "decision": "Decision:", "as_state": "A state of “{x}”, not a new screen", "as_merge": "Goes into “{x}”, not a new screen",
+        "as_remove": "“{x}” is not needed", "as_new-screen": "New screen",
         "search": "Screens audit report: mock-ups in journey order, screenshots with outlined problems, placeholders for missing screens, mismatches with the journey and the design system. Findings filter by type.",
     },
     "ru": {
@@ -55,9 +67,28 @@ L = {
         "in_design": "В макете", "in_system": "В системе", "not_in_system": "Такого компонента нет",
         "not_in_system_note": "Сравнить не с чем. Это не ошибка макета: добавлять ли компонент, решает владелец дизайн-системы.",
         "keep": "Не менять", "owner": "Решает владелец", "not_checked": "Не проверено", "missing": "Не нарисовано: «{x}»",
+        "path": "Длина пути", "path_now": "Сейчас", "path_after": "После исправлений", "n_screens": ("экран", "экрана", "экранов"),
+        "n_actions": ("касание или поле", "касания и поля", "касаний и полей"),
+        "n_states": ("состояние этих экранов", "состояния этих экранов", "состояний этих экранов"),
+        "path_scope": "Основной путь: как нарисован и со всеми исправлениями. Ошибки и боковые ветки не считаются.",
+        "path_scope_now": "Основной путь, как нарисован. Ошибки и боковые ветки не считаются.",
+        "no_goal": "Нарисованный путь обрывается раньше, чем задача человека решена.", "longer": "Почему длиннее:",
+        "removed": "Убрано: «{x}». Что теряется:", "t_dup": "повторяет «{x}»", "t_repeat": "спрашивает снова", "t_stack": "слой поверх слоя",
+        "t_back": "уже был", "t_new": "новый", "t_state": "состояние", "t_auto": "само", "t_unknown": "куда ведёт, неизвестно",
+        "guess": "Переходы, понятые только по подписям кнопок, а не из прототипа или карты пути: {n}.",
+        "decision": "Решение:", "as_state": "Состояние экрана «{x}», а не новый экран", "as_merge": "Войдёт в экран «{x}», а не станет новым",
+        "as_remove": "Экран «{x}» не нужен", "as_new-screen": "Новый экран",
         "search": "Отчёт аудита экранов: макеты по порядку пути, скриншоты с обведёнными проблемами, пробелы на месте недостающих экранов, несоответствия пути и дизайн-системе. Находки фильтруются по типу.",
     },
 }
+
+
+def plural(lang, n, forms):
+    if lang != "ru":
+        return forms[n != 1]
+    if n % 10 == 1 and n % 100 != 11:
+        return forms[0]
+    return forms[1] if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else forms[2]
 
 
 # ---------------------------------------------------------------- manifest
@@ -344,7 +375,9 @@ def build_cards(files, clusters, backlog):
 # ---------------------------------------------------------------- page
 
 class Page:
-    def __init__(self, work, man, journey, files, clusters, backlog, lang, inline, font_dir=None):
+    def __init__(self, work, man, journey, files, clusters, backlog, lang, inline, font_dir=None, flow=None):
+        self.flow = flow
+        self.decision = {x: r for g in backlog.get("goals") or [] for r in g.get("resolve") or [] for x in r.get("for") or []}
         self.work, self.man, self.lang, self.inline = work, man, lang, inline
         self.font_dir = font_dir
         self.journey, self.backlog = journey, backlog
@@ -475,11 +508,83 @@ class Page:
             out.append("<p><b>%s</b> %s</p>" % (self.e(w["effect"]), self.e(f["consequence"])))
         if f.get("fix_hint"):
             out.append("<p><b>%s</b> %s</p>" % (self.e(w["fix"]), self.e(f["fix_hint"])))
+        for r in self.decisions(c):
+            out.append("<p><b>%s</b> %s</p>" % (self.e(w["decision"]), self.e(r)))
         node = next((r["node_id"] for r in c["refs"] if r.get("node_id")), None)
         layer = self.link(w["open_layer"], node_link(self.man, node))
         ids = " · ".join(self.e(x.get("id")) for x in c["items"])
         out.append('<p class="mute">%s %s</p></div>' % (ids, layer))
         return "".join(out)
+
+    def decisions(self, c):
+        out = []
+        for f in c["items"]:
+            r = self.decision.get(f["id"])
+            if not r or "as_" + str(r.get("as")) not in self.w:
+                continue
+            text = self.w["as_" + r["as"]].format(x=(self.size.get(r.get("on")) or {}).get("title", ""))
+            text += ". " + r["why"] if r.get("why") else "."
+            if text not in out:
+                out.append(text)
+        return out
+
+    def route(self, flow, m, label):
+        """One path as a chain: screens in boxes, the action the user takes on every arrow."""
+        w, screens = self.w, jf.by_id(flow)
+
+        def title(sid):
+            return screens.get(sid, {}).get("title") or self.size.get(sid, {}).get("title") or sid
+        again = {r["again"] for r in m["repeats"]}
+        chain, seen = [], []
+        for step in flow["path"]:
+            sid, tags = step["screen"], []
+            s, home = screens[sid], jf.base(screens, sid)
+            for group in m["duplicates"]:
+                if sid in group:
+                    tags += [("bad", w["t_dup"].format(x=title(x))) for x in group if x != sid]
+            if sid in again:
+                tags.append(("bad", w["t_repeat"]))
+            if sid in m["stacked"]:
+                tags.append(("bad", w["t_stack"]))
+            if sid in seen:
+                tags.append(("", w["t_back"]))
+            seen.append(sid)
+            if sid not in self.size:
+                tags.append(("", w["t_state"] if home != sid else w["t_new"]))
+            a = jf.action_of(screens, step)
+            arrow = ""
+            if a:
+                auto = a.get("taps", 1) == 0  # nothing to press
+                note = w["t_auto"] if auto else w["t_unknown"] if a["to"] == "unknown" else ""
+                arrow = '<span class="go">%s%s</span>' % (
+                    "" if auto else self.e(a["label"]), "<i>%s</i>" % self.e(note) if note else "")
+            chain.append('<li class="%s"><b>%s</b>%s%s</li>' % (
+                "bad" if any(k for k, _ in tags) else "", self.e(title(sid)),
+                "".join("<em>%s</em>" % self.e(t) for _, t in tags), arrow))
+        return ('<div class="route"><div class="len"><h3>%s</h3>%s%s</div><ol>%s</ol></div>') % (
+            self.e(label), "".join("<p><b>%d</b> %s</p>" % (m[k], self.e(plural(self.lang, m[k], w["n_" + k]))) for k in ("screens", "actions")),
+            '<p class="mute">+ %d %s</p>' % (m["states"], self.e(plural(self.lang, m["states"], w["n_states"]))) if m["states"] else "",
+            "".join(chain))
+
+    def path_block(self):
+        """The path now and, once the guard has passed, after the fixes."""
+        if not self.flow:
+            return ""
+        w, now, after, rep = self.w, self.flow["now"], self.flow["after"], self.flow["report"]
+        ok = after and rep["guard"] == []
+        notes = [] if now["reaches_goal"] else [w["no_goal"]]
+        out = [self.route(now, rep["now"], w["path_now"])]
+        if ok:
+            out.append(self.route(after, rep["after"], w["path_after"]))
+            for r in after.get("removed") or []:
+                notes.append(w["removed"].format(x=(self.size.get(r["screen"]) or {}).get("title", r["screen"])) + " " + r["lost"])
+            if after.get("longer_because"):
+                notes.append(w["longer"] + " " + after["longer_because"])
+        if rep["now"]["inferred"]:
+            notes.append(w["guess"].format(n=rep["now"]["inferred"]))
+        return '<section id="flow"><div class="head"><h2>%s</h2><p class="mute">%s</p></div>%s%s</section>' % (
+            self.e(w["path"]), self.e(w["path_scope" if ok else "path_scope_now"]), "".join(out),
+            '<ul class="notes">%s</ul>' % "".join("<li>%s</li>" % self.e(x) for x in notes) if notes else "")
 
     def gap_art(self, c):
         g = c["lead"].get("gap") or {}
@@ -572,7 +677,7 @@ class Page:
         goals = self.backlog.get("goals") or []  # one goal can have several cards, the reader counts fixes
         p0 = sum(x.get("priority") == "P0" for x in goals) if goals else sum(c["prio"] == "P0" for c in self.cards)
         nums = [(p0, w["p0"], ' class="key"'), (count["gap"], w["gaps"], ""), (count["mismatch"], w["mism"], "")]
-        sections, main = self.man.get("sections") or [], []
+        sections, main = self.man.get("sections") or [], [self.path_block()]
         for sec in sections:
             mine = [s for s in self.screens if s.get("section") == sec["id"]]
             if mine:
@@ -610,9 +715,9 @@ class Page:
         return re.sub(r"\{\{([A-Z0-9_]+)\}\}", lambda m: parts[m.group(1)], tpl)
 
 
-def write_page(work, man, journey, files, clusters, backlog, lang="en", inline=False, out=None, font_dir=None):
+def write_page(work, man, journey, files, clusters, backlog, lang="en", inline=False, out=None, font_dir=None, flow=None):
     """Write the page and return (path, bytes). Folder mode: report/index.html + report/img/. Inline: one file."""
-    page = Page(work, man, journey, files, clusters, backlog, lang, inline, font_dir)
+    page = Page(work, man, journey, files, clusters, backlog, lang, inline, font_dir, flow)
     text = page.html()
     path = out or os.path.join(work, "report", "screens-report.html" if inline else "index.html")
     folder = os.path.dirname(os.path.abspath(path))

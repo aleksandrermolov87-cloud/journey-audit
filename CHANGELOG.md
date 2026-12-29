@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 2026-12-29
+
+- New skill `journey-flow` and agent `journey-flow-auditor` for audits with screens. It follows the user's actions from screen to screen and finds extra steps, duplicate screens, data asked twice, stacked layers, loops, dead ends and buttons that lead elsewhere than they promise.
+- The same agent runs again after the verdict as a guard: fixes that lengthen the path without a reason go back to the verdict with a shorter option.
+- The verdict decides how every gap is closed (`goals[].resolve`): merge, a state of an existing screen, or, with a reason, a new screen.
+- Script command `flow`: screens, taps and fields on the main path, duplicates, repeats, layers, dead ends; now against after the fixes.
+- Report page: "Path length" block with the action on every arrow; gap cards name the decision.
+- **Changed contract:** with `screens.json` the `findings` command now expects `flow/findings.json` and `flow/flow.json`. Audits without screens work as before.
+
 ## 1.2.1 — 2026-12-24
 
 - Descriptions of four skills and four agents are quoted: `Russian: …` made their front matter invalid YAML, so strict parsers (Codex) could skip them.

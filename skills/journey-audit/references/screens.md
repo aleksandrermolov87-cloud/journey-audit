@@ -76,7 +76,7 @@ python3 "$JC" page <work>            # report/index.html + report/img/
 python3 "$JC" page <work> --inline   # one file, no network requests
 ```
 
-The page shows screens in journey order with outlined problems, placeholders where screens are missing, links to sections, screens and layers, and the component table. Findings of one goal on one screen are merged into one card. Do not write or edit the HTML by hand: fix the JSON and build again.
+The page shows screens in journey order with outlined problems, placeholders where screens are missing, links to sections, screens and layers, and the component table. The "Path length" block shows the path now and after the fixes: screens, actions, layers, what the user is asked twice; the action sits on every arrow. A gap card says how the gap is closed: state, merge or new screen. Findings of one goal on one screen are merged into one card. Do not write or edit the HTML by hand: fix the JSON and build again.
 
 Look: light and dark theme, screens in a phone body or a browser window, the journey strip with arrows, callout lines from the outline to the finding. The font is Styrene A LC if the viewer has it installed, otherwise Manrope. To show Styrene to everyone, embed it: `--font-dir ~/Library/Fonts` (needs `Styrene…-Regular`, `-Medium`, `-Bold`). The font is commercial: embed it only if the user confirms that their licence allows web embedding. Never put the font files into the skill or a repository.
 

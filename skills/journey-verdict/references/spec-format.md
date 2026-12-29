@@ -77,6 +77,7 @@ The orchestrator expands `files` with `journey_check.py render <work>`.
       "findings": ["CJM-03", "EDGE-01"], "families": ["cjm", "edge"],
       "owner": "product", "effort": "M", "score": 34.2,
       "steps": ["s3", "b1.s1"], "spec": "specs/G-01.md",
+      "resolve": [{"for": ["EDGE-01"], "as": "state", "on": "blocked"}],
       "owner_decisions": ["…"]
     }
   ],
@@ -84,6 +85,17 @@ The orchestrator expands `files` with `journey_check.py render <work>`.
   "not_checked": ["…"]
 }
 ```
+
+### `resolve`: how each gap is closed (with screens)
+
+```json
+"resolve": [
+  {"for": ["EDGE-03", "CJM-06"], "as": "state", "on": "dialog"},
+  {"for": ["CJM-01"], "as": "new-screen", "why": "the user must read and sign the terms: a separate decision with a long text"}
+]
+```
+
+`as`: `merge` — into the screen `on` · `state` — a state of the screen `on` · `remove` — the screen `on` is not needed, `why` says what is lost · `new-screen` — last resort, `why` says why a state is not enough. Every `gap` finding of a goal is named in some `for`; other findings may be named too, for example a duplicate closed by `remove`. A drawn screen that disappears is `remove` on that screen. A screen that stays in the product but leaves the main path needs no `resolve`: describe it in the spec. `why` is required for `remove` and `new-screen`, optional otherwise. The flow auditor walks the path with these decisions and returns those that lengthen it without a reason. `why` is printed on the page: plain words.
 
 ## TO BE
 
